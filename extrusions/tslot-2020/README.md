@@ -2,9 +2,12 @@
 
 Parametric PraxisCAD template for **20x20 mm** structural T-slot aluminum extrusion (`aluminium_6061`, 6 mm slots, Ø5 mm center bore).
 
-- **View in browser:** https://view.praxverse.com/components/tslot-2020
-- **Template:** [template.pcad](template.pcad)
-- **Dimensions:** [sizes.json](sizes.json)
+[![20x20 mm T-Slot Aluminum Extrusion Preview](./preview.png)](https://view.praxverse.com/components/tslot-2020)
+
+- **[View Interactive 3D on Praxverse](https://view.praxverse.com/components/tslot-2020)**
+- **[Quick 3D Preview on GitHub](./preview.stl)**
+- **[Open in PraxisCAD Desktop](praxiscad://standard/tslot-2020)**
+- **[Inspect template.pcad](./template.pcad)** | **[View sizes.json](./sizes.json)**
 
 ## Coordinate Convention
 

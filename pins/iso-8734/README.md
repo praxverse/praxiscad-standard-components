@@ -2,9 +2,12 @@
 
 Parametric PraxisCAD template for **ISO 8734** (metric hardened parallel dowel pins with 45-degree end chamfers, Ø2–Ø16 mm).
 
-- **View in browser:** https://view.praxverse.com/components/iso-8734
-- **Template:** [template.pcad](template.pcad)
-- **Dimensions:** [sizes.json](sizes.json)
+[![Metric Parallel Dowel Pin Preview](./preview.png)](https://view.praxverse.com/components/iso-8734)
+
+- **[View Interactive 3D on Praxverse](https://view.praxverse.com/components/iso-8734)**
+- **[Quick 3D Preview on GitHub](./preview.stl)**
+- **[Open in PraxisCAD Desktop](praxiscad://standard/iso-8734)**
+- **[Inspect template.pcad](./template.pcad)** | **[View sizes.json](./sizes.json)**
 
 ## Coordinate Convention
 

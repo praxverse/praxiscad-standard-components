@@ -2,9 +2,12 @@
 
 Parametric PraxisCAD template for **ISO 4032** (metric hexagon regular nuts, M2–M20).
 
-- **View in browser:** https://view.praxverse.com/components/iso-4032
-- **Template:** [template.pcad](template.pcad)
-- **Dimensions:** [sizes.json](sizes.json)
+[![Metric Hex Nut Preview](./preview.png)](https://view.praxverse.com/components/iso-4032)
+
+- **[View Interactive 3D on Praxverse](https://view.praxverse.com/components/iso-4032)**
+- **[Quick 3D Preview on GitHub](./preview.stl)**
+- **[Open in PraxisCAD Desktop](praxiscad://standard/iso-4032)**
+- **[Inspect template.pcad](./template.pcad)** | **[View sizes.json](./sizes.json)**
 
 ## Coordinate Convention
 

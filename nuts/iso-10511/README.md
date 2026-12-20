@@ -2,9 +2,12 @@
 
 Parametric PraxisCAD template for **ISO 10511** (metric prevailing-torque hexagon nuts with non-metallic insert, M3–M16).
 
-- **View in browser:** https://view.praxverse.com/components/iso-10511
-- **Template:** [template.pcad](template.pcad)
-- **Dimensions:** [sizes.json](sizes.json)
+[![Metric Nyloc Prevailing Torque Hex Nut Preview](./preview.png)](https://view.praxverse.com/components/iso-10511)
+
+- **[View Interactive 3D on Praxverse](https://view.praxverse.com/components/iso-10511)**
+- **[Quick 3D Preview on GitHub](./preview.stl)**
+- **[Open in PraxisCAD Desktop](praxiscad://standard/iso-10511)**
+- **[Inspect template.pcad](./template.pcad)** | **[View sizes.json](./sizes.json)**
 
 ## Coordinate Convention
 

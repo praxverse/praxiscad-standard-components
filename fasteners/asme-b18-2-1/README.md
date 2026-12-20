@@ -2,9 +2,12 @@
 
 Parametric PraxisCAD template for **ASME B18.2.1** (unified inch hexagon head cap screws, 1/4-20 to 1/2-13). All nominal dimensions in `sizes.json` are converted to millimetres (`mm`).
 
-- **View in browser:** https://view.praxverse.com/components/asme-b18-2-1
-- **Template:** [template.pcad](template.pcad)
-- **Dimensions:** [sizes.json](sizes.json)
+[![Inch Hex Head Cap Screw Preview](./preview.png)](https://view.praxverse.com/components/asme-b18-2-1)
+
+- **[View Interactive 3D on Praxverse](https://view.praxverse.com/components/asme-b18-2-1)**
+- **[Quick 3D Preview on GitHub](./preview.stl)**
+- **[Open in PraxisCAD Desktop](praxiscad://standard/asme-b18-2-1)**
+- **[Inspect template.pcad](./template.pcad)** | **[View sizes.json](./sizes.json)**
 
 ## Coordinate Convention
 

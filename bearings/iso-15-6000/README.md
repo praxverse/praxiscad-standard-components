@@ -2,9 +2,12 @@
 
 Parametric PraxisCAD template for **ISO 15** metric single-row deep-groove ball bearings (608, 6000–6005, 6200–6210).
 
-- **View in browser:** https://view.praxverse.com/components/iso-15-6000
-- **Template:** [template.pcad](template.pcad)
-- **Dimensions:** [sizes.json](sizes.json)
+[![Deep-Groove Ball Bearing Preview](./preview.png)](https://view.praxverse.com/components/iso-15-6000)
+
+- **[View Interactive 3D on Praxverse](https://view.praxverse.com/components/iso-15-6000)**
+- **[Quick 3D Preview on GitHub](./preview.stl)**
+- **[Open in PraxisCAD Desktop](praxiscad://standard/iso-15-6000)**
+- **[Inspect template.pcad](./template.pcad)** | **[View sizes.json](./sizes.json)**
 
 ## Coordinate Convention
 

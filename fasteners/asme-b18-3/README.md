@@ -2,9 +2,12 @@
 
 Parametric PraxisCAD template for **ASME B18.3** (unified inch hexagon socket head cap screws, #4-40 to 1/2-13). All nominal dimensions in `sizes.json` are converted to millimetres (`mm`).
 
-- **View in browser:** https://view.praxverse.com/components/asme-b18-3
-- **Template:** [template.pcad](template.pcad)
-- **Dimensions:** [sizes.json](sizes.json)
+[![Inch Socket Head Cap Screw Preview](./preview.png)](https://view.praxverse.com/components/asme-b18-3)
+
+- **[View Interactive 3D on Praxverse](https://view.praxverse.com/components/asme-b18-3)**
+- **[Quick 3D Preview on GitHub](./preview.stl)**
+- **[Open in PraxisCAD Desktop](praxiscad://standard/asme-b18-3)**
+- **[Inspect template.pcad](./template.pcad)** | **[View sizes.json](./sizes.json)**
 
 ## Coordinate Convention
 

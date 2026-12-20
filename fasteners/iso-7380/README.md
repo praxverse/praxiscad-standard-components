@@ -2,9 +2,12 @@
 
 Parametric PraxisCAD template for **ISO 7380** (metric domed button head hexagon socket screws, M3–M12).
 
-- **View in browser:** https://view.praxverse.com/components/iso-7380
-- **Template:** [template.pcad](template.pcad)
-- **Dimensions:** [sizes.json](sizes.json)
+[![Metric Button Head Socket Screw Preview](./preview.png)](https://view.praxverse.com/components/iso-7380)
+
+- **[View Interactive 3D on Praxverse](https://view.praxverse.com/components/iso-7380)**
+- **[Quick 3D Preview on GitHub](./preview.stl)**
+- **[Open in PraxisCAD Desktop](praxiscad://standard/iso-7380)**
+- **[Inspect template.pcad](./template.pcad)** | **[View sizes.json](./sizes.json)**
 
 ## Coordinate Convention
 

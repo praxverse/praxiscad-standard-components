@@ -2,9 +2,12 @@
 
 Parametric PraxisCAD template for **ISO 7089** (metric plain washers, normal series, product grade A, M2–M20).
 
-- **View in browser:** https://view.praxverse.com/components/iso-7089
-- **Template:** [template.pcad](template.pcad)
-- **Dimensions:** [sizes.json](sizes.json)
+[![Metric Plain Flat Washer Preview](./preview.png)](https://view.praxverse.com/components/iso-7089)
+
+- **[View Interactive 3D on Praxverse](https://view.praxverse.com/components/iso-7089)**
+- **[Quick 3D Preview on GitHub](./preview.stl)**
+- **[Open in PraxisCAD Desktop](praxiscad://standard/iso-7089)**
+- **[Inspect template.pcad](./template.pcad)** | **[View sizes.json](./sizes.json)**
 
 ## Coordinate Convention
 

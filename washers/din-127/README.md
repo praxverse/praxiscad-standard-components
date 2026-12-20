@@ -2,9 +2,12 @@
 
 Parametric PraxisCAD template for **DIN 127** (metric split spring lock washers, M3–M16).
 
-- **View in browser:** https://view.praxverse.com/components/din-127
-- **Template:** [template.pcad](template.pcad)
-- **Dimensions:** [sizes.json](sizes.json)
+[![Metric Spring Lock Washer Preview](./preview.png)](https://view.praxverse.com/components/din-127)
+
+- **[View Interactive 3D on Praxverse](https://view.praxverse.com/components/din-127)**
+- **[Quick 3D Preview on GitHub](./preview.stl)**
+- **[Open in PraxisCAD Desktop](praxiscad://standard/din-127)**
+- **[Inspect template.pcad](./template.pcad)** | **[View sizes.json](./sizes.json)**
 
 ## Coordinate Convention
 

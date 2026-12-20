@@ -2,9 +2,12 @@
 
 Parametric PraxisCAD template for **ISO 10642** (metric 90-degree countersunk flat-head hexagon socket screws, M3–M16).
 
-- **View in browser:** https://view.praxverse.com/components/iso-10642
-- **Template:** [template.pcad](template.pcad)
-- **Dimensions:** [sizes.json](sizes.json)
+[![Metric Countersunk Socket Head Screw Preview](./preview.png)](https://view.praxverse.com/components/iso-10642)
+
+- **[View Interactive 3D on Praxverse](https://view.praxverse.com/components/iso-10642)**
+- **[Quick 3D Preview on GitHub](./preview.stl)**
+- **[Open in PraxisCAD Desktop](praxiscad://standard/iso-10642)**
+- **[Inspect template.pcad](./template.pcad)** | **[View sizes.json](./sizes.json)**
 
 ## Coordinate Convention
 
