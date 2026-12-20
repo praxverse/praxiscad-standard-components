@@ -1,0 +1,24 @@
+{
+  "schema": "praxiscad.standard-sizes/1",
+  "id": "iso-4032",
+  "standard": "ISO 4032",
+  "name": "Metric Hex Nut",
+  "category": "nuts",
+  "system": "metric",
+  "units": "mm",
+  "defaultMaterial": "steel_4140",
+  "bomFormat": "ISO 4032 {size}",
+  "sizes": [
+    { "size": "M2", "params": { "d": 2, "s": 4, "m": 1.6 } },
+    { "size": "M2.5", "params": { "d": 2.5, "s": 5, "m": 2 } },
+    { "size": "M3", "params": { "d": 3, "s": 5.5, "m": 2.4 } },
+    { "size": "M4", "params": { "d": 4, "s": 7, "m": 3.2 } },
+    { "size": "M5", "params": { "d": 5, "s": 8, "m": 4.7 } },
+    { "size": "M6", "params": { "d": 6, "s": 10, "m": 5.2 } },
+    { "size": "M8", "params": { "d": 8, "s": 13, "m": 6.8 } },
+    { "size": "M10", "params": { "d": 10, "s": 16, "m": 8.4 } },
+    { "size": "M12", "params": { "d": 12, "s": 18, "m": 10.8 } },
+    { "size": "M16", "params": { "d": 16, "s": 24, "m": 14.8 } },
+    { "size": "M20", "params": { "d": 20, "s": 30, "m": 18 } }
+  ]
+}

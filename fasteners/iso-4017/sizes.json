@@ -1,0 +1,59 @@
+{
+  "schema": "praxiscad.standard-sizes/1",
+  "id": "iso-4017",
+  "standard": "ISO 4017",
+  "name": "Metric Hex Head Bolt",
+  "category": "fasteners",
+  "system": "metric",
+  "units": "mm",
+  "defaultMaterial": "steel_4140",
+  "bomFormat": "ISO 4017 {size}x{length}",
+  "lengthParam": "length",
+  "sizes": [
+    {
+      "size": "M3",
+      "params": { "d": 3, "s": 5.5, "k": 2 },
+      "lengths": [6, 8, 10, 12, 16, 20, 25, 30]
+    },
+    {
+      "size": "M4",
+      "params": { "d": 4, "s": 7, "k": 2.8 },
+      "lengths": [8, 10, 12, 16, 20, 25, 30, 35, 40]
+    },
+    {
+      "size": "M5",
+      "params": { "d": 5, "s": 8, "k": 3.5 },
+      "lengths": [8, 10, 12, 16, 20, 25, 30, 35, 40, 50]
+    },
+    {
+      "size": "M6",
+      "params": { "d": 6, "s": 10, "k": 4 },
+      "lengths": [10, 12, 16, 20, 25, 30, 35, 40, 45, 50, 60]
+    },
+    {
+      "size": "M8",
+      "params": { "d": 8, "s": 13, "k": 5.3 },
+      "lengths": [12, 16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80]
+    },
+    {
+      "size": "M10",
+      "params": { "d": 10, "s": 16, "k": 6.4 },
+      "lengths": [16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100]
+    },
+    {
+      "size": "M12",
+      "params": { "d": 12, "s": 18, "k": 7.5 },
+      "lengths": [20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100]
+    },
+    {
+      "size": "M16",
+      "params": { "d": 16, "s": 24, "k": 10 },
+      "lengths": [25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 120]
+    },
+    {
+      "size": "M20",
+      "params": { "d": 20, "s": 30, "k": 12.5 },
+      "lengths": [30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 120, 140]
+    }
+  ]
+}

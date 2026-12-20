@@ -1,0 +1,29 @@
+{
+  "schema": "praxiscad.standard-sizes/1",
+  "id": "iso-15-6000",
+  "standard": "ISO 15",
+  "name": "Deep-Groove Ball Bearing",
+  "category": "bearings",
+  "system": "metric",
+  "units": "mm",
+  "defaultMaterial": "steel_4140",
+  "bomFormat": "Bearing {size}",
+  "sizes": [
+    { "size": "608", "params": { "id": 8, "od": 22, "width": 7, "ring_t": 2 } },
+    { "size": "6000", "params": { "id": 10, "od": 26, "width": 8, "ring_t": 2.2 } },
+    { "size": "6001", "params": { "id": 12, "od": 28, "width": 8, "ring_t": 2.2 } },
+    { "size": "6002", "params": { "id": 15, "od": 32, "width": 9, "ring_t": 2.4 } },
+    { "size": "6003", "params": { "id": 17, "od": 35, "width": 10, "ring_t": 2.5 } },
+    { "size": "6004", "params": { "id": 20, "od": 42, "width": 12, "ring_t": 3 } },
+    { "size": "6005", "params": { "id": 25, "od": 47, "width": 12, "ring_t": 3 } },
+    { "size": "6200", "params": { "id": 10, "od": 30, "width": 9, "ring_t": 2.8 } },
+    { "size": "6201", "params": { "id": 12, "od": 32, "width": 10, "ring_t": 2.8 } },
+    { "size": "6202", "params": { "id": 15, "od": 35, "width": 11, "ring_t": 2.8 } },
+    { "size": "6203", "params": { "id": 17, "od": 40, "width": 12, "ring_t": 3.2 } },
+    { "size": "6204", "params": { "id": 20, "od": 47, "width": 14, "ring_t": 3.8 } },
+    { "size": "6205", "params": { "id": 25, "od": 52, "width": 15, "ring_t": 3.8 } },
+    { "size": "6206", "params": { "id": 30, "od": 62, "width": 16, "ring_t": 4.5 } },
+    { "size": "6208", "params": { "id": 40, "od": 80, "width": 18, "ring_t": 5.5 } },
+    { "size": "6210", "params": { "id": 50, "od": 90, "width": 20, "ring_t": 5.5 } }
+  ]
+}

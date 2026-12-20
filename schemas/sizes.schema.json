@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://praxverse.com/schemas/standard-sizes-v1.json",
+  "title": "PraxisCAD Standard Component Sizes Table",
+  "type": "object",
+  "required": ["schema", "id", "standard", "name", "category", "system", "units", "defaultMaterial", "bomFormat", "sizes"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "praxiscad.standard-sizes/1" },
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "standard": { "type": "string" },
+    "name": { "type": "string" },
+    "category": {
+      "type": "string",
+      "enum": ["fasteners", "nuts", "washers", "pins", "bearings", "extrusions", "seals", "hardware"]
+    },
+    "system": { "type": "string", "enum": ["metric", "imperial", "universal"] },
+    "units": { "const": "mm" },
+    "defaultMaterial": { "type": "string" },
+    "bomFormat": { "type": "string" },
+    "lengthParam": { "type": "string" },
+    "customLengthRange": {
+      "type": "object",
+      "required": ["min", "max"],
+      "additionalProperties": false,
+      "properties": {
+        "min": { "type": "number", "exclusiveMinimum": 0 },
+        "max": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "sizes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["size", "params"],
+        "additionalProperties": false,
+        "properties": {
+          "size": { "type": "string" },
+          "params": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": { "type": "number", "exclusiveMinimum": 0 }
+          },
+          "lengths": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        }
+      }
+    }
+  }
+}

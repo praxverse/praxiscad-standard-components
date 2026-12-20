@@ -1,0 +1,49 @@
+{
+  "schema": "praxiscad.standard-sizes/1",
+  "id": "iso-7380",
+  "standard": "ISO 7380",
+  "name": "Metric Button Head Socket Screw",
+  "category": "fasteners",
+  "system": "metric",
+  "units": "mm",
+  "defaultMaterial": "steel_4140",
+  "bomFormat": "ISO 7380 {size}x{length}",
+  "lengthParam": "length",
+  "sizes": [
+    {
+      "size": "M3",
+      "params": { "d": 3, "dk": 5.7, "k": 1.65, "s": 2, "t": 1.04 },
+      "lengths": [5, 6, 8, 10, 12, 16, 20, 25]
+    },
+    {
+      "size": "M4",
+      "params": { "d": 4, "dk": 7.6, "k": 2.2, "s": 2.5, "t": 1.3 },
+      "lengths": [6, 8, 10, 12, 16, 20, 25, 30]
+    },
+    {
+      "size": "M5",
+      "params": { "d": 5, "dk": 9.5, "k": 2.75, "s": 3, "t": 1.56 },
+      "lengths": [8, 10, 12, 16, 20, 25, 30, 35, 40]
+    },
+    {
+      "size": "M6",
+      "params": { "d": 6, "dk": 10.5, "k": 3.3, "s": 4, "t": 2.08 },
+      "lengths": [8, 10, 12, 16, 20, 25, 30, 35, 40, 50]
+    },
+    {
+      "size": "M8",
+      "params": { "d": 8, "dk": 14, "k": 4.4, "s": 5, "t": 2.6 },
+      "lengths": [10, 12, 16, 20, 25, 30, 35, 40, 50, 60]
+    },
+    {
+      "size": "M10",
+      "params": { "d": 10, "dk": 17.5, "k": 5.5, "s": 6, "t": 3.12 },
+      "lengths": [16, 20, 25, 30, 35, 40, 50, 60]
+    },
+    {
+      "size": "M12",
+      "params": { "d": 12, "dk": 21, "k": 6.6, "s": 8, "t": 4.16 },
+      "lengths": [20, 25, 30, 35, 40, 50, 60]
+    }
+  ]
+}

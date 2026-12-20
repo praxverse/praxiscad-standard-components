@@ -1,0 +1,63 @@
+{
+  "schema": "praxiscad.part/1",
+  "name": "DIN 127 Metric Spring Lock Washer",
+  "units": "mm",
+  "material": "steel_4140",
+  "parameters": [
+    { "name": "d1", "value": 6.1, "unit": "mm", "description": "Inner diameter" },
+    { "name": "d2", "value": 11.8, "unit": "mm", "description": "Outer diameter" },
+    { "name": "h", "value": 1.6, "unit": "mm", "description": "Section thickness" }
+  ],
+  "features": [
+    {
+      "id": "ring_sk",
+      "type": "sketch",
+      "name": "Lock washer ring profile",
+      "plane": { "base": "XY" },
+      "profiles": [
+        {
+          "kind": "circle",
+          "center": [0, 0],
+          "diameter": "d2"
+        },
+        {
+          "kind": "circle",
+          "center": [0, 0],
+          "diameter": "d1"
+        }
+      ]
+    },
+    {
+      "id": "ring_ext",
+      "type": "extrude",
+      "name": "Washer ring",
+      "sketch": "ring_sk",
+      "distance": "h",
+      "direction": "normal",
+      "operation": "new"
+    },
+    {
+      "id": "split_sk",
+      "type": "sketch",
+      "name": "Split gap profile",
+      "plane": { "base": "XY", "offset": -1 },
+      "profiles": [
+        {
+          "kind": "rect",
+          "corner": [0, "-h * 0.3"],
+          "width": "d2",
+          "height": "h * 0.6"
+        }
+      ]
+    },
+    {
+      "id": "split_cut",
+      "type": "extrude",
+      "name": "Split gap",
+      "sketch": "split_sk",
+      "distance": "h + 2",
+      "direction": "normal",
+      "operation": "cut"
+    }
+  ]
+}

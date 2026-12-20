@@ -1,0 +1,47 @@
+{
+  "schema": "praxiscad.part/1",
+  "name": "ASME B18.2.1 Inch Hex Head Cap Screw",
+  "units": "mm",
+  "material": "steel_4140",
+  "parameters": [
+    { "name": "d", "value": 6.35, "unit": "mm", "description": "Nominal shank / thread diameter" },
+    { "name": "s", "value": 11.113, "unit": "mm", "description": "Hex head width across flats" },
+    { "name": "k", "value": 3.969, "unit": "mm", "description": "Hex head height" },
+    { "name": "length", "value": 25.4, "unit": "mm", "min": 12.7, "max": 101.6, "description": "Shank length under head" }
+  ],
+  "features": [
+    {
+      "id": "head_sk",
+      "type": "sketch",
+      "name": "Hex head profile",
+      "plane": { "base": "XY" },
+      "profiles": [
+        {
+          "kind": "polygon",
+          "center": [0, 0],
+          "sides": 6,
+          "radius": "s / 1.7320508"
+        }
+      ]
+    },
+    {
+      "id": "head_ext",
+      "type": "extrude",
+      "name": "Hex head",
+      "sketch": "head_sk",
+      "distance": "k",
+      "direction": "normal",
+      "operation": "new"
+    },
+    {
+      "id": "shank_cyl",
+      "type": "cylinder",
+      "name": "Shank",
+      "radius": "d/2",
+      "height": "length + k/2",
+      "base": [0, 0, "-length"],
+      "axis": "Z",
+      "operation": "add"
+    }
+  ]
+}

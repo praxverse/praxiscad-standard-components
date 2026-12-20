@@ -1,0 +1,40 @@
+{
+  "schema": "praxiscad.part/1",
+  "name": "ISO 7089 Metric Plain Flat Washer",
+  "units": "mm",
+  "material": "stainless_304",
+  "parameters": [
+    { "name": "d1", "value": 6.4, "unit": "mm", "description": "Inner clearance diameter" },
+    { "name": "d2", "value": 12, "unit": "mm", "description": "Outer diameter" },
+    { "name": "h", "value": 1.6, "unit": "mm", "description": "Washer thickness" }
+  ],
+  "features": [
+    {
+      "id": "washer_sk",
+      "type": "sketch",
+      "name": "Washer ring profile",
+      "plane": { "base": "XY" },
+      "profiles": [
+        {
+          "kind": "circle",
+          "center": [0, 0],
+          "diameter": "d2"
+        },
+        {
+          "kind": "circle",
+          "center": [0, 0],
+          "diameter": "d1"
+        }
+      ]
+    },
+    {
+      "id": "washer_ext",
+      "type": "extrude",
+      "name": "Washer body",
+      "sketch": "washer_sk",
+      "distance": "h",
+      "direction": "normal",
+      "operation": "new"
+    }
+  ]
+}

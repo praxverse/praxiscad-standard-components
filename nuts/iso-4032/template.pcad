@@ -1,0 +1,41 @@
+{
+  "schema": "praxiscad.part/1",
+  "name": "ISO 4032 Metric Hex Nut",
+  "units": "mm",
+  "material": "steel_4140",
+  "parameters": [
+    { "name": "d", "value": 6, "unit": "mm", "description": "Nominal thread / bore diameter" },
+    { "name": "s", "value": 10, "unit": "mm", "description": "Width across flats" },
+    { "name": "m", "value": 5.2, "unit": "mm", "description": "Nut height" }
+  ],
+  "features": [
+    {
+      "id": "nut_sk",
+      "type": "sketch",
+      "name": "Hex nut profile",
+      "plane": { "base": "XY" },
+      "profiles": [
+        {
+          "kind": "polygon",
+          "center": [0, 0],
+          "sides": 6,
+          "radius": "s / 1.7320508"
+        },
+        {
+          "kind": "circle",
+          "center": [0, 0],
+          "diameter": "d"
+        }
+      ]
+    },
+    {
+      "id": "nut_ext",
+      "type": "extrude",
+      "name": "Nut body",
+      "sketch": "nut_sk",
+      "distance": "m",
+      "direction": "normal",
+      "operation": "new"
+    }
+  ]
+}

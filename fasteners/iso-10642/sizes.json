@@ -1,0 +1,54 @@
+{
+  "schema": "praxiscad.standard-sizes/1",
+  "id": "iso-10642",
+  "standard": "ISO 10642",
+  "name": "Metric Countersunk Socket Head Screw",
+  "category": "fasteners",
+  "system": "metric",
+  "units": "mm",
+  "defaultMaterial": "steel_4140",
+  "bomFormat": "ISO 10642 {size}x{length}",
+  "lengthParam": "length",
+  "sizes": [
+    {
+      "size": "M3",
+      "params": { "d": 3, "dk": 6, "k": 1.7, "s": 2, "t": 1.2 },
+      "lengths": [6, 8, 10, 12, 16, 20, 25, 30]
+    },
+    {
+      "size": "M4",
+      "params": { "d": 4, "dk": 8, "k": 2.3, "s": 2.5, "t": 1.5 },
+      "lengths": [8, 10, 12, 16, 20, 25, 30, 35, 40]
+    },
+    {
+      "size": "M5",
+      "params": { "d": 5, "dk": 10, "k": 2.8, "s": 3, "t": 1.9 },
+      "lengths": [8, 10, 12, 16, 20, 25, 30, 35, 40, 50]
+    },
+    {
+      "size": "M6",
+      "params": { "d": 6, "dk": 12, "k": 3.3, "s": 4, "t": 2.2 },
+      "lengths": [10, 12, 16, 20, 25, 30, 35, 40, 45, 50, 60]
+    },
+    {
+      "size": "M8",
+      "params": { "d": 8, "dk": 16, "k": 4.4, "s": 5, "t": 3 },
+      "lengths": [12, 16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80]
+    },
+    {
+      "size": "M10",
+      "params": { "d": 10, "dk": 20, "k": 5.5, "s": 6, "t": 3.6 },
+      "lengths": [16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80]
+    },
+    {
+      "size": "M12",
+      "params": { "d": 12, "dk": 24, "k": 6.5, "s": 8, "t": 4.3 },
+      "lengths": [20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 100]
+    },
+    {
+      "size": "M16",
+      "params": { "d": 16, "dk": 30, "k": 7.5, "s": 10, "t": 5.3 },
+      "lengths": [25, 30, 35, 40, 45, 50, 60, 70, 80, 100]
+    }
+  ]
+}

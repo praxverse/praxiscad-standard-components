@@ -1,0 +1,57 @@
+{
+  "schema": "praxiscad.part/1",
+  "name": "ISO 10511 Metric Nyloc Hex Nut",
+  "units": "mm",
+  "material": "stainless_304",
+  "parameters": [
+    { "name": "d", "value": 6, "unit": "mm", "description": "Nominal thread / bore diameter" },
+    { "name": "s", "value": 10, "unit": "mm", "description": "Width across flats" },
+    { "name": "m", "value": 4, "unit": "mm", "description": "Hex wrenching height" },
+    { "name": "h", "value": 6, "unit": "mm", "description": "Total nut height including nylon collar" }
+  ],
+  "features": [
+    {
+      "id": "hex_sk",
+      "type": "sketch",
+      "name": "Hex body profile",
+      "plane": { "base": "XY" },
+      "profiles": [
+        {
+          "kind": "polygon",
+          "center": [0, 0],
+          "sides": 6,
+          "radius": "s / 1.7320508"
+        }
+      ]
+    },
+    {
+      "id": "hex_ext",
+      "type": "extrude",
+      "name": "Hex body",
+      "sketch": "hex_sk",
+      "distance": "m",
+      "direction": "normal",
+      "operation": "new"
+    },
+    {
+      "id": "collar_cyl",
+      "type": "cylinder",
+      "name": "Nylon insert collar",
+      "radius": "s * 0.46",
+      "height": "h - m/2",
+      "base": [0, 0, "m/2"],
+      "axis": "Z",
+      "operation": "add"
+    },
+    {
+      "id": "bore_cyl",
+      "type": "cylinder",
+      "name": "Center bore",
+      "radius": "d/2",
+      "height": "h + 2",
+      "base": [0, 0, -1],
+      "axis": "Z",
+      "operation": "cut"
+    }
+  ]
+}

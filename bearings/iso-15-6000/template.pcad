@@ -1,0 +1,48 @@
+{
+  "schema": "praxiscad.part/1",
+  "name": "ISO 15 Deep-Groove Ball Bearing",
+  "units": "mm",
+  "material": "steel_4140",
+  "parameters": [
+    { "name": "id", "value": 8, "unit": "mm", "description": "Bore inner diameter" },
+    { "name": "od", "value": 22, "unit": "mm", "description": "Outer ring diameter" },
+    { "name": "width", "value": 7, "unit": "mm", "description": "Bearing width" },
+    { "name": "ring_t", "value": 2, "unit": "mm", "description": "Radial ring wall thickness" }
+  ],
+  "features": [
+    {
+      "id": "bearing_sk",
+      "type": "sketch",
+      "name": "Bearing half section",
+      "plane": { "base": "XZ" },
+      "profiles": [
+        {
+          "kind": "path",
+          "start": ["id/2", 0],
+          "segments": [
+            { "line": ["id/2 + ring_t", 0] },
+            { "line": ["id/2 + ring_t", "width * 0.15"] },
+            { "line": ["od/2 - ring_t", "width * 0.15"] },
+            { "line": ["od/2 - ring_t", 0] },
+            { "line": ["od/2", 0] },
+            { "line": ["od/2", "width"] },
+            { "line": ["od/2 - ring_t", "width"] },
+            { "line": ["od/2 - ring_t", "width * 0.85"] },
+            { "line": ["id/2 + ring_t", "width * 0.85"] },
+            { "line": ["id/2 + ring_t", "width"] },
+            { "line": ["id/2", "width"] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bearing_rev",
+      "type": "revolve",
+      "name": "Bearing body",
+      "sketch": "bearing_sk",
+      "axis": { "origin": [0, 0], "direction": [0, 1] },
+      "angle": 360,
+      "operation": "new"
+    }
+  ]
+}

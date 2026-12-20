@@ -1,0 +1,74 @@
+PraxisCAD Standard Components License
+
+Copyright (c) 2026 Praxverse. All rights reserved.
+
+"The Library" means every file in this repository and in any package, catalog
+or release built from it (parametric .pcad templates, dimension tables,
+catalog manifests, schemas, previews, validation scripts and documentation).
+
+1. What you may do
+
+You may download, clone, view and use the Library with PraxisCAD (desktop,
+web, mobile or CLI) for personal and commercial engineering work, free of
+charge. You may modify local copies of files in the Library in order to use
+them in your own PraxisCAD projects or to prepare and submit improvements
+back to Praxverse via a pull request.
+
+2. What you may not do
+
+You may not:
+  a. redistribute, re-publish, mirror, host or sell the Library, or any
+     modified version of it, in whole or in part, as a standalone component
+     library, catalog or dataset;
+  b. publish competing component libraries, plugins or datasets derived from
+     the Library;
+  c. use the Library, or anything in it, to build, train or improve a CAD
+     product or service that competes with PraxisCAD or Praxverse.
+
+Viewing and forking this repository on GitHub, as GitHub's own terms allow,
+does not give you any right beyond this licence.
+
+3. Your designs and assemblies
+
+Parts, assemblies, STEP/mesh exports, drawings and manufactured products that
+you create using components from the Library belong to you. This licence puts
+no restriction on your own designs or on distributing assemblies/exports that
+incorporate individual components as part of your product design.
+
+4. Contributions
+
+By submitting a pull request, issue patch or other contribution to this
+repository, you represent that you have the right to submit it and you grant
+Praxverse a perpetual, worldwide, non-exclusive, royalty-free, irrevocable
+licence to use, modify, publish and distribute your contribution as part of
+the Library and PraxisCAD products under this licence or any future Praxverse
+licence.
+
+5. Trademarks
+
+"Praxverse", "PraxisCAD" and their logos are trademarks of Praxverse. All
+rights in these marks are reserved. ISO, DIN and ASME designations are used
+solely to identify published engineering standards.
+
+6. No warranty
+
+The Library is provided "as is", without warranty of any kind, express or
+implied, including accuracy of standard dimensions or fitness for a particular
+purpose. Always verify dimensions, tolerances, materials and load ratings
+against the official published standard before you manufacture or rely on any
+design.
+
+7. Limit of liability
+
+To the extent the law allows, Praxverse is not liable for any loss or damage
+arising from the Library or its use.
+
+8. Ending this licence
+
+This licence ends automatically if you break it. Then you must delete all
+copies of the Library.
+
+9. Other permissions
+
+For commercial redistribution, OEM licensing or any use not allowed here,
+write to support@praxiscad.com.

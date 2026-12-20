@@ -1,0 +1,21 @@
+{
+  "schema": "praxiscad.standard-sizes/1",
+  "id": "iso-10511",
+  "standard": "ISO 10511",
+  "name": "Metric Nyloc Prevailing Torque Hex Nut",
+  "category": "nuts",
+  "system": "metric",
+  "units": "mm",
+  "defaultMaterial": "stainless_304",
+  "bomFormat": "ISO 10511 {size}",
+  "sizes": [
+    { "size": "M3", "params": { "d": 3, "s": 5.5, "m": 2.4, "h": 4 } },
+    { "size": "M4", "params": { "d": 4, "s": 7, "m": 2.9, "h": 5 } },
+    { "size": "M5", "params": { "d": 5, "s": 8, "m": 3.2, "h": 5 } },
+    { "size": "M6", "params": { "d": 6, "s": 10, "m": 4, "h": 6 } },
+    { "size": "M8", "params": { "d": 8, "s": 13, "m": 5.5, "h": 8 } },
+    { "size": "M10", "params": { "d": 10, "s": 16, "m": 6.5, "h": 10 } },
+    { "size": "M12", "params": { "d": 12, "s": 18, "m": 8, "h": 12 } },
+    { "size": "M16", "params": { "d": 16, "s": 24, "m": 10.5, "h": 16 } }
+  ]
+}

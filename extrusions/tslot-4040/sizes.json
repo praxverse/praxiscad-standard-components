@@ -1,0 +1,20 @@
+{
+  "schema": "praxiscad.standard-sizes/1",
+  "id": "tslot-4040",
+  "standard": "4040 T-Slot",
+  "name": "40x40 mm T-Slot Aluminum Extrusion",
+  "category": "extrusions",
+  "system": "metric",
+  "units": "mm",
+  "defaultMaterial": "aluminium_6061",
+  "bomFormat": "T-Slot {size} x {length} mm",
+  "lengthParam": "length",
+  "customLengthRange": { "min": 40, "max": 3000 },
+  "sizes": [
+    {
+      "size": "4040",
+      "params": { "w": 40, "slot_w": 8, "slot_d": 11, "bore_d": 10 },
+      "lengths": [100, 150, 200, 250, 300, 400, 500, 600, 800, 1000, 1500, 2000]
+    }
+  ]
+}

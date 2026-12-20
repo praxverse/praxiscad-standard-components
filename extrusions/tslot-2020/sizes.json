@@ -1,0 +1,20 @@
+{
+  "schema": "praxiscad.standard-sizes/1",
+  "id": "tslot-2020",
+  "standard": "2020 T-Slot",
+  "name": "20x20 mm T-Slot Aluminum Extrusion",
+  "category": "extrusions",
+  "system": "metric",
+  "units": "mm",
+  "defaultMaterial": "aluminium_6061",
+  "bomFormat": "T-Slot {size} x {length} mm",
+  "lengthParam": "length",
+  "customLengthRange": { "min": 20, "max": 3000 },
+  "sizes": [
+    {
+      "size": "2020",
+      "params": { "w": 20, "slot_w": 6, "slot_d": 6, "bore_d": 5 },
+      "lengths": [100, 150, 200, 250, 300, 400, 500, 600, 800, 1000, 1500, 2000]
+    }
+  ]
+}

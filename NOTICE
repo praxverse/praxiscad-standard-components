@@ -1,0 +1,15 @@
+PraxisCAD Standard Components
+Copyright (c) 2026 Praxverse. All rights reserved.
+
+Ownership & Trademarks
+- This repository and its contents are owned by Praxverse and governed by the
+  PraxisCAD Standard Components License (see LICENSE).
+- "Praxverse" and "PraxisCAD" are trademarks of Praxverse.
+
+Engineering Standards Attribution
+- Nominal dimensional tables in this repository are compiled from publicly
+  known mechanical engineering standards (including ISO, DIN and ASME
+  specifications) for convenient parametric CAD modeling.
+- This repository does not reproduce copyrighted text of ISO, DIN or ASME
+  publications. For safety-critical or regulated work, always verify against
+  the official standard documents.

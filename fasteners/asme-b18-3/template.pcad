@@ -1,0 +1,67 @@
+{
+  "schema": "praxiscad.part/1",
+  "name": "ASME B18.3 Inch Socket Head Cap Screw",
+  "units": "mm",
+  "material": "steel_4140",
+  "parameters": [
+    { "name": "d", "value": 6.35, "unit": "mm", "description": "Nominal shank / thread diameter" },
+    { "name": "dk", "value": 9.525, "unit": "mm", "description": "Head outer diameter" },
+    { "name": "k", "value": 6.35, "unit": "mm", "description": "Head height" },
+    { "name": "s", "value": 4.763, "unit": "mm", "description": "Hex socket across flats" },
+    { "name": "t", "value": 3.048, "unit": "mm", "description": "Hex socket depth" },
+    { "name": "length", "value": 19.05, "unit": "mm", "min": 6.35, "max": 101.6, "description": "Shank length under head" }
+  ],
+  "features": [
+    {
+      "id": "body_sk",
+      "type": "sketch",
+      "name": "Screw half profile",
+      "plane": { "base": "XZ" },
+      "profiles": [
+        {
+          "kind": "path",
+          "start": [0, "-length"],
+          "segments": [
+            { "line": ["d/2", "-length"] },
+            { "line": ["d/2", 0] },
+            { "line": ["dk/2", 0] },
+            { "line": ["dk/2", "k"] },
+            { "line": [0, "k"] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "body_rev",
+      "type": "revolve",
+      "name": "Head and shank",
+      "sketch": "body_sk",
+      "axis": { "origin": [0, 0], "direction": [0, 1] },
+      "angle": 360,
+      "operation": "new"
+    },
+    {
+      "id": "hex_sk",
+      "type": "sketch",
+      "name": "Hex socket profile",
+      "plane": { "base": "XY", "offset": "k" },
+      "profiles": [
+        {
+          "kind": "polygon",
+          "center": [0, 0],
+          "sides": 6,
+          "radius": "s / 1.7320508"
+        }
+      ]
+    },
+    {
+      "id": "hex_cut",
+      "type": "extrude",
+      "name": "Hex socket",
+      "sketch": "hex_sk",
+      "distance": "t",
+      "direction": "reverse",
+      "operation": "cut"
+    }
+  ]
+}

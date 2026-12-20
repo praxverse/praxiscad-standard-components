@@ -1,0 +1,39 @@
+{
+  "schema": "praxiscad.standard-sizes/1",
+  "id": "asme-b18-2-1",
+  "standard": "ASME B18.2.1",
+  "name": "Inch Hex Head Cap Screw",
+  "category": "fasteners",
+  "system": "imperial",
+  "units": "mm",
+  "defaultMaterial": "steel_4140",
+  "bomFormat": "ASME B18.2.1 {size} x {length} mm",
+  "lengthParam": "length",
+  "sizes": [
+    {
+      "size": "1/4-20",
+      "params": { "d": 6.35, "s": 11.113, "k": 3.969 },
+      "lengths": [12.7, 15.875, 19.05, 25.4, 31.75, 38.1, 50.8, 63.5]
+    },
+    {
+      "size": "5/16-18",
+      "params": { "d": 7.938, "s": 12.7, "k": 5.159 },
+      "lengths": [12.7, 19.05, 25.4, 31.75, 38.1, 50.8, 63.5, 76.2]
+    },
+    {
+      "size": "3/8-16",
+      "params": { "d": 9.525, "s": 14.288, "k": 5.953 },
+      "lengths": [19.05, 25.4, 31.75, 38.1, 50.8, 63.5, 76.2]
+    },
+    {
+      "size": "7/16-14",
+      "params": { "d": 11.113, "s": 15.875, "k": 7.144 },
+      "lengths": [19.05, 25.4, 31.75, 38.1, 50.8, 63.5, 76.2, 88.9]
+    },
+    {
+      "size": "1/2-13",
+      "params": { "d": 12.7, "s": 19.05, "k": 7.938 },
+      "lengths": [25.4, 31.75, 38.1, 50.8, 63.5, 76.2, 88.9, 101.6]
+    }
+  ]
+}

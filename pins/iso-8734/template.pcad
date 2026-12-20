@@ -1,0 +1,41 @@
+{
+  "schema": "praxiscad.part/1",
+  "name": "ISO 8734 Metric Parallel Dowel Pin",
+  "units": "mm",
+  "material": "steel_4140",
+  "parameters": [
+    { "name": "d", "value": 6, "unit": "mm", "description": "Nominal pin diameter" },
+    { "name": "c", "value": 0.9, "unit": "mm", "description": "45-degree end chamfer size" },
+    { "name": "length", "value": 20, "unit": "mm", "min": 6, "max": 120, "description": "Overall pin length" }
+  ],
+  "features": [
+    {
+      "id": "pin_sk",
+      "type": "sketch",
+      "name": "Pin half profile",
+      "plane": { "base": "XZ" },
+      "profiles": [
+        {
+          "kind": "path",
+          "start": [0, 0],
+          "segments": [
+            { "line": ["d/2 - c", 0] },
+            { "line": ["d/2", "c"] },
+            { "line": ["d/2", "length - c"] },
+            { "line": ["d/2 - c", "length"] },
+            { "line": [0, "length"] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pin_rev",
+      "type": "revolve",
+      "name": "Dowel pin",
+      "sketch": "pin_sk",
+      "axis": { "origin": [0, 0], "direction": [0, 1] },
+      "angle": 360,
+      "operation": "new"
+    }
+  ]
+}

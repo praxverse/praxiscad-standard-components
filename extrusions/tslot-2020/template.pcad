@@ -1,0 +1,93 @@
+{
+  "schema": "praxiscad.part/1",
+  "name": "20x20 mm T-Slot Aluminum Extrusion",
+  "units": "mm",
+  "material": "aluminium_6061",
+  "parameters": [
+    { "name": "w", "value": 20, "unit": "mm", "description": "Outer square profile width" },
+    { "name": "slot_w", "value": 6, "unit": "mm", "description": "T-slot throat opening width" },
+    { "name": "slot_d", "value": 6, "unit": "mm", "description": "Total T-slot depth from outer face" },
+    { "name": "bore_d", "value": 5, "unit": "mm", "description": "Center bore diameter" },
+    { "name": "length", "value": 500, "unit": "mm", "min": 20, "max": 3000, "description": "Extrusion length" },
+    { "name": "hw", "value": "w / 2", "unit": "mm", "description": "Half profile width" },
+    { "name": "sw", "value": "slot_w / 2", "unit": "mm", "description": "Half slot throat width" },
+    { "name": "cw", "value": "slot_w * 0.9", "unit": "mm", "description": "Half interior T-slot cavity width" },
+    { "name": "lip", "value": "slot_d * 0.28", "unit": "mm", "description": "Slot lip thickness" },
+    { "name": "d_in", "value": "hw - slot_d", "unit": "mm", "description": "Cavity floor distance from center" },
+    { "name": "d_lip", "value": "hw - lip", "unit": "mm", "description": "Inner lip face distance from center" },
+    { "name": "d_knee", "value": "d_in + (cw - sw)", "unit": "mm", "description": "45-degree cavity shoulder distance from center" }
+  ],
+  "features": [
+    {
+      "id": "profile_sk",
+      "type": "sketch",
+      "name": "2020 T-slot cross-section",
+      "plane": { "base": "XY" },
+      "profiles": [
+        {
+          "kind": "path",
+          "start": ["-hw", "-hw"],
+          "segments": [
+            { "line": ["-sw", "-hw"] },
+            { "line": ["-sw", "-d_lip"] },
+            { "line": ["-cw", "-d_lip"] },
+            { "line": ["-cw", "-d_knee"] },
+            { "line": ["-sw", "-d_in"] },
+            { "line": ["sw", "-d_in"] },
+            { "line": ["cw", "-d_knee"] },
+            { "line": ["cw", "-d_lip"] },
+            { "line": ["sw", "-d_lip"] },
+            { "line": ["sw", "-hw"] },
+            { "line": ["hw", "-hw"] },
+            { "line": ["hw", "-sw"] },
+            { "line": ["d_lip", "-sw"] },
+            { "line": ["d_lip", "-cw"] },
+            { "line": ["d_knee", "-cw"] },
+            { "line": ["d_in", "-sw"] },
+            { "line": ["d_in", "sw"] },
+            { "line": ["d_knee", "cw"] },
+            { "line": ["d_lip", "cw"] },
+            { "line": ["d_lip", "sw"] },
+            { "line": ["hw", "sw"] },
+            { "line": ["hw", "hw"] },
+            { "line": ["sw", "hw"] },
+            { "line": ["sw", "d_lip"] },
+            { "line": ["cw", "d_lip"] },
+            { "line": ["cw", "d_knee"] },
+            { "line": ["sw", "d_in"] },
+            { "line": ["-sw", "d_in"] },
+            { "line": ["-cw", "d_knee"] },
+            { "line": ["-cw", "d_lip"] },
+            { "line": ["-sw", "d_lip"] },
+            { "line": ["-sw", "hw"] },
+            { "line": ["-hw", "hw"] },
+            { "line": ["-hw", "sw"] },
+            { "line": ["-d_lip", "sw"] },
+            { "line": ["-d_lip", "cw"] },
+            { "line": ["-d_knee", "cw"] },
+            { "line": ["-d_in", "sw"] },
+            { "line": ["-d_in", "-sw"] },
+            { "line": ["-d_knee", "-cw"] },
+            { "line": ["-d_lip", "-cw"] },
+            { "line": ["-d_lip", "-sw"] },
+            { "line": ["-hw", "-sw"] }
+          ]
+        },
+        {
+          "kind": "circle",
+          "center": [0, 0],
+          "diameter": "bore_d"
+        }
+      ]
+    },
+    {
+      "id": "profile_ext",
+      "type": "extrude",
+      "name": "Extrusion body",
+      "sketch": "profile_sk",
+      "distance": "length",
+      "direction": "normal",
+      "operation": "new"
+    }
+  ]
+}

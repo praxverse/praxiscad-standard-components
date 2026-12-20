@@ -1,0 +1,70 @@
+{
+  "schema": "praxiscad.part/1",
+  "name": "ISO 7380 Button Head Socket Screw",
+  "units": "mm",
+  "material": "steel_4140",
+  "parameters": [
+    { "name": "d", "value": 5, "unit": "mm", "description": "Nominal shank / thread diameter" },
+    { "name": "dk", "value": 9.5, "unit": "mm", "description": "Domed head outer diameter" },
+    { "name": "k", "value": 2.75, "unit": "mm", "description": "Domed head height" },
+    { "name": "s", "value": 3, "unit": "mm", "description": "Hex socket across flats" },
+    { "name": "t", "value": 1.56, "unit": "mm", "description": "Hex socket depth" },
+    { "name": "length", "value": 16, "unit": "mm", "min": 5, "max": 60, "description": "Shank length under head" },
+    { "name": "head_r", "value": "(dk*dk/4 + k*k) / (2*k)", "unit": "mm", "description": "Derived dome arc radius" },
+    { "name": "chord_d", "value": "sqrt(dk*dk/16 + (head_r - k/2)^2)", "unit": "mm", "description": "Derived arc midpoint distance" },
+    { "name": "arc_u", "value": "head_r * (dk/4) / chord_d", "unit": "mm", "description": "Dome arc midpoint U" },
+    { "name": "arc_v", "value": "(k - head_r) + head_r * (head_r - k/2) / chord_d", "unit": "mm", "description": "Dome arc midpoint V" }
+  ],
+  "features": [
+    {
+      "id": "body_sk",
+      "type": "sketch",
+      "name": "Button head screw half profile",
+      "plane": { "base": "XZ" },
+      "profiles": [
+        {
+          "kind": "path",
+          "start": [0, "-length"],
+          "segments": [
+            { "line": ["d/2", "-length"] },
+            { "line": ["d/2", 0] },
+            { "line": ["dk/2", 0] },
+            { "arc": { "through": ["arc_u", "arc_v"], "to": [0, "k"] } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "body_rev",
+      "type": "revolve",
+      "name": "Domed head and shank",
+      "sketch": "body_sk",
+      "axis": { "origin": [0, 0], "direction": [0, 1] },
+      "angle": 360,
+      "operation": "new"
+    },
+    {
+      "id": "hex_sk",
+      "type": "sketch",
+      "name": "Hex socket profile",
+      "plane": { "base": "XY", "offset": "k" },
+      "profiles": [
+        {
+          "kind": "polygon",
+          "center": [0, 0],
+          "sides": 6,
+          "radius": "s / 1.7320508"
+        }
+      ]
+    },
+    {
+      "id": "hex_cut",
+      "type": "extrude",
+      "name": "Hex socket",
+      "sketch": "hex_sk",
+      "distance": "t",
+      "direction": "reverse",
+      "operation": "cut"
+    }
+  ]
+}

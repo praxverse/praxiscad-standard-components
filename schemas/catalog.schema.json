@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://praxverse.com/schemas/standard-catalog-v1.json",
+  "title": "PraxisCAD Standard Components Catalog",
+  "type": "object",
+  "required": ["schema", "version", "owner", "license", "components"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "praxiscad.standard-catalog/1" },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "owner": { "type": "string" },
+    "license": { "type": "string" },
+    "repository": { "type": "string", "format": "uri" },
+    "viewerBaseUrl": { "type": "string", "format": "uri" },
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "standard",
+          "category",
+          "system",
+          "path",
+          "template",
+          "sizes",
+          "defaultSize",
+          "defaultMaterial",
+          "description"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "name": { "type": "string" },
+          "standard": { "type": "string" },
+          "category": {
+            "type": "string",
+            "enum": ["fasteners", "nuts", "washers", "pins", "bearings", "extrusions", "seals", "hardware"]
+          },
+          "system": { "type": "string", "enum": ["metric", "imperial", "universal"] },
+          "path": { "type": "string" },
+          "template": { "type": "string" },
+          "sizes": { "type": "string" },
+          "defaultSize": { "type": "string" },
+          "defaultLength": { "type": "number", "exclusiveMinimum": 0 },
+          "defaultMaterial": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      }
+    }
+  }
+}
