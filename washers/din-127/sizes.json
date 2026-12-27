@@ -1,21 +1,136 @@
 {
-  "schema": "praxiscad.standard-sizes/1",
+  "$schema": "../../schemas/ocf-sizes-v1.schema.json",
+  "schema": "ocf.sizes/1",
+  "specVersion": "1.0.0",
   "id": "din-127",
+  "urn": "urn:ocf:org.din:127",
   "standard": "DIN 127",
+  "standards": [
+    "DIN 127-B"
+  ],
   "name": "Metric Spring Lock Washer",
   "category": "washers",
   "system": "metric",
   "units": "mm",
+  "material": {
+    "standard": "AISI 4140",
+    "grade": "ISO 898-1 12.9",
+    "category": "metal",
+    "densityKgM3": 7850
+  },
   "defaultMaterial": "steel_4140",
   "bomFormat": "DIN 127 {size}",
+  "ports": [
+    {
+      "name": "bottom_face",
+      "type": "plane",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "description": "Bottom bearing face"
+    },
+    {
+      "name": "bore_axis",
+      "type": "axis",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "description": "Bore centerline axis along +Z"
+    }
+  ],
+  "geometry": {
+    "parametric": {
+      "format": "praxiscad.part/1",
+      "uri": "template.pcad"
+    },
+    "mesh": {
+      "format": "stl",
+      "uri": "preview.stl"
+    }
+  },
   "sizes": [
-    { "size": "M3", "params": { "d1": 3.1, "d2": 6.2, "h": 0.8 } },
-    { "size": "M4", "params": { "d1": 4.1, "d2": 7.6, "h": 0.9 } },
-    { "size": "M5", "params": { "d1": 5.1, "d2": 9.2, "h": 1.2 } },
-    { "size": "M6", "params": { "d1": 6.1, "d2": 11.8, "h": 1.6 } },
-    { "size": "M8", "params": { "d1": 8.1, "d2": 14.8, "h": 2 } },
-    { "size": "M10", "params": { "d1": 10.2, "d2": 18.1, "h": 2.2 } },
-    { "size": "M12", "params": { "d1": 12.2, "d2": 21.1, "h": 2.5 } },
-    { "size": "M16", "params": { "d1": 16.2, "d2": 27.4, "h": 3.5 } }
-  ]
+    {
+      "size": "M3",
+      "params": {
+        "d1": 3.1,
+        "d2": 6.2,
+        "h": 0.8
+      }
+    },
+    {
+      "size": "M4",
+      "params": {
+        "d1": 4.1,
+        "d2": 7.6,
+        "h": 0.9
+      }
+    },
+    {
+      "size": "M5",
+      "params": {
+        "d1": 5.1,
+        "d2": 9.2,
+        "h": 1.2
+      }
+    },
+    {
+      "size": "M6",
+      "params": {
+        "d1": 6.1,
+        "d2": 11.8,
+        "h": 1.6
+      }
+    },
+    {
+      "size": "M8",
+      "params": {
+        "d1": 8.1,
+        "d2": 14.8,
+        "h": 2
+      }
+    },
+    {
+      "size": "M10",
+      "params": {
+        "d1": 10.2,
+        "d2": 18.1,
+        "h": 2.2
+      }
+    },
+    {
+      "size": "M12",
+      "params": {
+        "d1": 12.2,
+        "d2": 21.1,
+        "h": 2.5
+      }
+    },
+    {
+      "size": "M16",
+      "params": {
+        "d1": 16.2,
+        "d2": 27.4,
+        "h": 3.5
+      }
+    }
+  ],
+  "extensions": {
+    "com.praxverse": {
+      "materialId": "steel_4140"
+    }
+  }
 }

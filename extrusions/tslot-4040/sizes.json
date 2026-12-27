@@ -1,20 +1,99 @@
 {
-  "schema": "praxiscad.standard-sizes/1",
+  "$schema": "../../schemas/ocf-sizes-v1.schema.json",
+  "schema": "ocf.sizes/1",
+  "specVersion": "1.0.0",
   "id": "tslot-4040",
+  "urn": "urn:ocf:com.praxverse:tslot-4040",
   "standard": "4040 T-Slot",
+  "standards": [
+    "4040 T-Slot"
+  ],
   "name": "40x40 mm T-Slot Aluminum Extrusion",
   "category": "extrusions",
   "system": "metric",
   "units": "mm",
+  "material": {
+    "standard": "EN AW-6061-T6",
+    "category": "metal",
+    "densityKgM3": 2700
+  },
   "defaultMaterial": "aluminium_6061",
   "bomFormat": "T-Slot {size} x {length} mm",
   "lengthParam": "length",
-  "customLengthRange": { "min": 40, "max": 3000 },
+  "customLengthRange": {
+    "min": 40,
+    "max": 3000
+  },
+  "ports": [
+    {
+      "name": "start_face",
+      "type": "plane",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "description": "Start cross-section face at Z=0"
+    },
+    {
+      "name": "extrusion_axis",
+      "type": "axis",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "description": "Extrusion centerline axis along +Z"
+    }
+  ],
+  "geometry": {
+    "parametric": {
+      "format": "praxiscad.part/1",
+      "uri": "template.pcad"
+    },
+    "mesh": {
+      "format": "stl",
+      "uri": "preview.stl"
+    }
+  },
   "sizes": [
     {
       "size": "4040",
-      "params": { "w": 40, "slot_w": 8, "slot_d": 11, "bore_d": 10 },
-      "lengths": [100, 150, 200, 250, 300, 400, 500, 600, 800, 1000, 1500, 2000]
+      "params": {
+        "w": 40,
+        "slot_w": 8,
+        "slot_d": 11,
+        "bore_d": 10
+      },
+      "lengths": [
+        100,
+        150,
+        200,
+        250,
+        300,
+        400,
+        500,
+        600,
+        800,
+        1000,
+        1500,
+        2000
+      ]
     }
-  ]
+  ],
+  "extensions": {
+    "com.praxverse": {
+      "materialId": "aluminium_6061"
+    }
+  }
 }

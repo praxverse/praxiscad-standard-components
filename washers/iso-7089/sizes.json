@@ -1,24 +1,161 @@
 {
-  "schema": "praxiscad.standard-sizes/1",
+  "$schema": "../../schemas/ocf-sizes-v1.schema.json",
+  "schema": "ocf.sizes/1",
+  "specVersion": "1.0.0",
   "id": "iso-7089",
+  "urn": "urn:ocf:org.iso:7089",
   "standard": "ISO 7089",
+  "standards": [
+    "ISO 7089",
+    "DIN 125-A"
+  ],
   "name": "Metric Plain Flat Washer",
   "category": "washers",
   "system": "metric",
   "units": "mm",
+  "material": {
+    "standard": "AISI 304",
+    "grade": "ISO 3506 A2-70",
+    "category": "metal",
+    "densityKgM3": 8000
+  },
   "defaultMaterial": "stainless_304",
   "bomFormat": "ISO 7089 {size}",
+  "ports": [
+    {
+      "name": "bottom_face",
+      "type": "plane",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "description": "Bottom bearing face"
+    },
+    {
+      "name": "bore_axis",
+      "type": "axis",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "description": "Bore centerline axis along +Z"
+    }
+  ],
+  "geometry": {
+    "parametric": {
+      "format": "praxiscad.part/1",
+      "uri": "template.pcad"
+    },
+    "mesh": {
+      "format": "stl",
+      "uri": "preview.stl"
+    }
+  },
   "sizes": [
-    { "size": "M2", "params": { "d1": 2.2, "d2": 5, "h": 0.3 } },
-    { "size": "M2.5", "params": { "d1": 2.7, "d2": 6, "h": 0.5 } },
-    { "size": "M3", "params": { "d1": 3.2, "d2": 7, "h": 0.5 } },
-    { "size": "M4", "params": { "d1": 4.3, "d2": 9, "h": 0.8 } },
-    { "size": "M5", "params": { "d1": 5.3, "d2": 10, "h": 1 } },
-    { "size": "M6", "params": { "d1": 6.4, "d2": 12, "h": 1.6 } },
-    { "size": "M8", "params": { "d1": 8.4, "d2": 16, "h": 1.6 } },
-    { "size": "M10", "params": { "d1": 10.5, "d2": 20, "h": 2 } },
-    { "size": "M12", "params": { "d1": 13, "d2": 24, "h": 2.5 } },
-    { "size": "M16", "params": { "d1": 17, "d2": 30, "h": 3 } },
-    { "size": "M20", "params": { "d1": 21, "d2": 37, "h": 3 } }
-  ]
+    {
+      "size": "M2",
+      "params": {
+        "d1": 2.2,
+        "d2": 5,
+        "h": 0.3
+      }
+    },
+    {
+      "size": "M2.5",
+      "params": {
+        "d1": 2.7,
+        "d2": 6,
+        "h": 0.5
+      }
+    },
+    {
+      "size": "M3",
+      "params": {
+        "d1": 3.2,
+        "d2": 7,
+        "h": 0.5
+      }
+    },
+    {
+      "size": "M4",
+      "params": {
+        "d1": 4.3,
+        "d2": 9,
+        "h": 0.8
+      }
+    },
+    {
+      "size": "M5",
+      "params": {
+        "d1": 5.3,
+        "d2": 10,
+        "h": 1
+      }
+    },
+    {
+      "size": "M6",
+      "params": {
+        "d1": 6.4,
+        "d2": 12,
+        "h": 1.6
+      }
+    },
+    {
+      "size": "M8",
+      "params": {
+        "d1": 8.4,
+        "d2": 16,
+        "h": 1.6
+      }
+    },
+    {
+      "size": "M10",
+      "params": {
+        "d1": 10.5,
+        "d2": 20,
+        "h": 2
+      }
+    },
+    {
+      "size": "M12",
+      "params": {
+        "d1": 13,
+        "d2": 24,
+        "h": 2.5
+      }
+    },
+    {
+      "size": "M16",
+      "params": {
+        "d1": 17,
+        "d2": 30,
+        "h": 3
+      }
+    },
+    {
+      "size": "M20",
+      "params": {
+        "d1": 21,
+        "d2": 37,
+        "h": 3
+      }
+    }
+  ],
+  "extensions": {
+    "com.praxverse": {
+      "materialId": "stainless_304"
+    }
+  }
 }

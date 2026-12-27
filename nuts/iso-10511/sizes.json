@@ -1,21 +1,145 @@
 {
-  "schema": "praxiscad.standard-sizes/1",
+  "$schema": "../../schemas/ocf-sizes-v1.schema.json",
+  "schema": "ocf.sizes/1",
+  "specVersion": "1.0.0",
   "id": "iso-10511",
+  "urn": "urn:ocf:org.iso:10511",
   "standard": "ISO 10511",
+  "standards": [
+    "ISO 10511",
+    "DIN 985"
+  ],
   "name": "Metric Nyloc Prevailing Torque Hex Nut",
   "category": "nuts",
   "system": "metric",
   "units": "mm",
+  "material": {
+    "standard": "AISI 304",
+    "grade": "ISO 3506 A2-70",
+    "category": "metal",
+    "densityKgM3": 8000
+  },
   "defaultMaterial": "stainless_304",
   "bomFormat": "ISO 10511 {size}",
+  "ports": [
+    {
+      "name": "bottom_face",
+      "type": "plane",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "description": "Bottom bearing face"
+    },
+    {
+      "name": "bore_axis",
+      "type": "axis",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "description": "Bore centerline axis along +Z"
+    }
+  ],
+  "geometry": {
+    "parametric": {
+      "format": "praxiscad.part/1",
+      "uri": "template.pcad"
+    },
+    "mesh": {
+      "format": "stl",
+      "uri": "preview.stl"
+    }
+  },
   "sizes": [
-    { "size": "M3", "params": { "d": 3, "s": 5.5, "m": 2.4, "h": 4 } },
-    { "size": "M4", "params": { "d": 4, "s": 7, "m": 2.9, "h": 5 } },
-    { "size": "M5", "params": { "d": 5, "s": 8, "m": 3.2, "h": 5 } },
-    { "size": "M6", "params": { "d": 6, "s": 10, "m": 4, "h": 6 } },
-    { "size": "M8", "params": { "d": 8, "s": 13, "m": 5.5, "h": 8 } },
-    { "size": "M10", "params": { "d": 10, "s": 16, "m": 6.5, "h": 10 } },
-    { "size": "M12", "params": { "d": 12, "s": 18, "m": 8, "h": 12 } },
-    { "size": "M16", "params": { "d": 16, "s": 24, "m": 10.5, "h": 16 } }
-  ]
+    {
+      "size": "M3",
+      "params": {
+        "d": 3,
+        "s": 5.5,
+        "m": 2.4,
+        "h": 4
+      }
+    },
+    {
+      "size": "M4",
+      "params": {
+        "d": 4,
+        "s": 7,
+        "m": 2.9,
+        "h": 5
+      }
+    },
+    {
+      "size": "M5",
+      "params": {
+        "d": 5,
+        "s": 8,
+        "m": 3.2,
+        "h": 5
+      }
+    },
+    {
+      "size": "M6",
+      "params": {
+        "d": 6,
+        "s": 10,
+        "m": 4,
+        "h": 6
+      }
+    },
+    {
+      "size": "M8",
+      "params": {
+        "d": 8,
+        "s": 13,
+        "m": 5.5,
+        "h": 8
+      }
+    },
+    {
+      "size": "M10",
+      "params": {
+        "d": 10,
+        "s": 16,
+        "m": 6.5,
+        "h": 10
+      }
+    },
+    {
+      "size": "M12",
+      "params": {
+        "d": 12,
+        "s": 18,
+        "m": 8,
+        "h": 12
+      }
+    },
+    {
+      "size": "M16",
+      "params": {
+        "d": 16,
+        "s": 24,
+        "m": 10.5,
+        "h": 16
+      }
+    }
+  ],
+  "extensions": {
+    "com.praxverse": {
+      "materialId": "stainless_304"
+    }
+  }
 }

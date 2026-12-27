@@ -1,10 +1,24 @@
-# PraxisCAD Standard Components
+# PraxisCAD Standard Components — Open Component Format (OCF) v1.0
 
-Official public library of parametric mechanical standard components for **PraxisCAD** by **Praxverse**.
+Official public library of parametric mechanical standard components for **PraxisCAD** by **Praxverse**, published as a reference implementation of the **Open Component Format (OCF) v1.0** open standard.
 
-Every component family in this repository is defined using **native PraxisCAD `.pcad` templates** paired with **standard dimension tables (`sizes.json`)** — so anyone can inspect dimensions, open a template directly in PraxisCAD to fix or improve geometry, and submit a pull request.
+## Open Component Format (OCF) v1.0
 
-> **License:** Owned by **Praxverse**. All rights reserved. Free to download, clone, and use with PraxisCAD for personal and commercial engineering designs. See [LICENSE](LICENSE) and [NOTICE](NOTICE) for full terms.
+**Open Component Format (OCF)** is a vendor-neutral, JSON-based open standard for publishing, exchanging, and instantiating mechanical and electro-mechanical standard components across CAD systems, PLM/ERP tools, and robotics/physics simulators.
+
+- **Specification:** [SPEC.md](SPEC.md)
+- **Catalog JSON Schema:** [schemas/ocf-catalog-v1.schema.json](schemas/ocf-catalog-v1.schema.json) (`ocf.catalog/1`, `specVersion: 1.0.0`)
+- **Sizes JSON Schema:** [schemas/ocf-sizes-v1.schema.json](schemas/ocf-sizes-v1.schema.json) (`ocf.sizes/1`, `specVersion: 1.0.0`)
+
+Key OCF v1.0 capabilities included across all 14 component families:
+- **Globally Unique URNs & Cross-Standard Equivalency:** Every family carries a canonical `urn` (e.g., `urn:ocf:org.iso:4762`) and `standards` equivalents (e.g., `["ISO 4762", "DIN 912", "JIS B 1176"]`).
+- **Canonical Coordinate Frames & Mating `ports`:** Explicit right-handed Z-up planes and axes (`bearing_face`, `flush_face`, `bottom_face`, `start_face`, `shank_axis`, `bore_axis`, `pin_axis`, `extrusion_axis`) for reliable auto-mating across tools.
+- **Vendor-Neutral Engineering Materials:** Universal `material` definitions (`standard`, `grade`, `category`, `densityKgM3`) in SI units, with optional vendor hints isolated under `extensions` (e.g., `extensions["com.praxverse"].materialId`).
+- **Multi-Format `geometry` References:** Parametric templates (`praxiscad.part/1`) paired with neutral preview meshes (`stl`) and extensible to STEP AP242 / glTF.
+
+> **Dual Licensing:**
+> - **OCF Specification & Schemas (`SPEC.md`, `schemas/ocf-*.schema.json`):** Licensed under the **Apache License 2.0** ([LICENSE-SPEC](LICENSE-SPEC)). Any CAD system, vendor, or simulator may implement OCF v1.0 freely.
+> - **Standard Component Library (`catalog.json`, `*/sizes.json`, `*/template.pcad`, previews):** Owned by **Praxverse** and governed by the **PraxisCAD Standard Components License** ([LICENSE](LICENSE), [NOTICE](NOTICE)). Free to download, clone, and use with PraxisCAD for personal and commercial engineering designs.
 
 ---
 
@@ -33,36 +47,40 @@ Every component family in this repository is defined using **native PraxisCAD `.
 
 ```text
 praxiscad-standard-components/
-├── LICENSE                      # PraxisCAD Standard Components License (Praxverse)
-├── NOTICE                       # Ownership, trademark & standards attribution
-├── CONTRIBUTING.md              # How to clone, edit in PraxisCAD, validate & PR
-├── catalog.json                 # Master index of all component families
+├── SPEC.md                              # Open Component Format (OCF) v1.0 Specification
+├── LICENSE-SPEC                         # Apache License 2.0 (for SPEC.md & OCF JSON Schemas)
+├── LICENSE                              # PraxisCAD Standard Components License (Praxverse)
+├── NOTICE                               # Ownership, trademark & standards attribution
+├── CONTRIBUTING.md                      # How to clone, edit in PraxisCAD, validate & PR
+├── catalog.json                         # OCF v1.0 master index (ocf.catalog/1)
 ├── schemas/
-│   ├── catalog.schema.json      # JSON Schema for catalog.json
-│   └── sizes.schema.json        # JSON Schema for per-family sizes.json
+│   ├── ocf-catalog-v1.schema.json       # OCF v1.0 JSON Schema for catalog.json (Apache-2.0)
+│   ├── ocf-sizes-v1.schema.json         # OCF v1.0 JSON Schema for sizes.json (Apache-2.0)
+│   ├── catalog.schema.json              # Legacy catalog schema (backward compatibility)
+│   └── sizes.schema.json                # Legacy sizes schema (backward compatibility)
 ├── tools/
-│   ├── render-previews.mjs      # Zero-dependency isometric PNG renderer from preview.stl
-│   └── validate.mjs             # Zero-dependency schema & parameter validator
+│   ├── render-previews.mjs              # Zero-dependency isometric PNG renderer from preview.stl
+│   └── validate.mjs                     # Zero-dependency OCF v1.0 & template validator
 ├── fasteners/
-│   ├── iso-4762/                # Metric Socket Head Cap Screw (M2–M20)
-│   ├── iso-10642/               # Metric Countersunk Socket Head Screw (M3–M16)
-│   ├── iso-7380/                # Metric Button Head Socket Screw (M3–M12)
-│   ├── iso-4017/                # Metric Hex Head Bolt / Full Thread (M3–M20)
-│   ├── asme-b18-3/              # Inch Socket Head Cap Screw (#4–1/2")
-│   └── asme-b18-2-1/            # Inch Hex Head Cap Screw (1/4"–1/2")
+│   ├── iso-4762/                        # Metric Socket Head Cap Screw (M2–M20)
+│   ├── iso-10642/                       # Metric Countersunk Socket Head Screw (M3–M16)
+│   ├── iso-7380/                        # Metric Button Head Socket Screw (M3–M12)
+│   ├── iso-4017/                        # Metric Hex Head Bolt / Full Thread (M3–M20)
+│   ├── asme-b18-3/                      # Inch Socket Head Cap Screw (#4–1/2")
+│   └── asme-b18-2-1/                    # Inch Hex Head Cap Screw (1/4"–1/2")
 ├── nuts/
-│   ├── iso-4032/                # Metric Hex Nut (M2–M20)
-│   └── iso-10511/               # Metric Prevailing Torque Nyloc Nut (M3–M16)
+│   ├── iso-4032/                        # Metric Hex Nut (M2–M20)
+│   └── iso-10511/                       # Metric Prevailing Torque Nyloc Nut (M3–M16)
 ├── washers/
-│   ├── iso-7089/                # Metric Plain Flat Washer (M2–M20)
-│   └── din-127/                 # Metric Spring Lock Washer (M3–M16)
+│   ├── iso-7089/                        # Metric Plain Flat Washer (M2–M20)
+│   └── din-127/                         # Metric Spring Lock Washer (M3–M16)
 ├── pins/
-│   └── iso-8734/                # Metric Parallel Dowel Pin (Ø2–Ø16)
+│   └── iso-8734/                        # Metric Parallel Dowel Pin (Ø2–Ø16)
 ├── bearings/
-│   └── iso-15-6000/             # Deep-Groove Ball Bearings (608, 6000–6210)
+│   └── iso-15-6000/                     # Deep-Groove Ball Bearings (608, 6000–6210)
 └── extrusions/
-    ├── tslot-2020/              # 20×20 mm T-Slot Aluminum Extrusion
-    └── tslot-4040/              # 40×40 mm T-Slot Aluminum Extrusion
+    ├── tslot-2020/                      # 20×20 mm T-Slot Aluminum Extrusion
+    └── tslot-4040/                      # 40×40 mm T-Slot Aluminum Extrusion
 ```
 
 ---
@@ -71,7 +89,7 @@ praxiscad-standard-components/
 
 Each component folder contains:
 - **`template.pcad`** — A real, standalone parametric PraxisCAD part file (`praxiscad.part/1`) with sensible defaults so it opens immediately in PraxisCAD.
-- **`sizes.json`** — Standard nominal dimensions (`praxiscad.standard-sizes/1`) mapping each size (e.g., `M6`) and standard lengths (e.g., `10..60 mm`) to the template's parameters.
+- **`sizes.json`** — An OCF v1.0 sizes table (`ocf.sizes/1`) with `urn`, cross-standard equivalents (`standards`), generic `material`, canonical mating `ports`, multi-format `geometry` references, `extensions`, and nominal `mm` dimension rows (`sizes`).
 - **`preview.stl`** — Exact B-rep STL mesh exported by PraxisCAD for the default size (interactive 3D preview on GitHub).
 - **`preview.png`** — Isometric 512×384 studio render generated from `preview.stl` via `node tools/render-previews.mjs`.
 - **`README.md`** — Quick reference, coordinate convention, and direct viewer/desktop links.

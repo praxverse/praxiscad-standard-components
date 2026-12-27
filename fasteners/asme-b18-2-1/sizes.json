@@ -1,39 +1,162 @@
 {
-  "schema": "praxiscad.standard-sizes/1",
+  "$schema": "../../schemas/ocf-sizes-v1.schema.json",
+  "schema": "ocf.sizes/1",
+  "specVersion": "1.0.0",
   "id": "asme-b18-2-1",
+  "urn": "urn:ocf:org.asme:b18.2.1",
   "standard": "ASME B18.2.1",
+  "standards": [
+    "ASME B18.2.1"
+  ],
   "name": "Inch Hex Head Cap Screw",
   "category": "fasteners",
   "system": "imperial",
   "units": "mm",
+  "material": {
+    "standard": "AISI 4140",
+    "grade": "ISO 898-1 12.9",
+    "category": "metal",
+    "densityKgM3": 7850
+  },
   "defaultMaterial": "steel_4140",
   "bomFormat": "ASME B18.2.1 {size} x {length} mm",
   "lengthParam": "length",
+  "ports": [
+    {
+      "name": "bearing_face",
+      "type": "plane",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "description": "Under-head bearing face"
+    },
+    {
+      "name": "shank_axis",
+      "type": "axis",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        -1
+      ],
+      "description": "Shank centerline axis along -Z"
+    }
+  ],
+  "geometry": {
+    "parametric": {
+      "format": "praxiscad.part/1",
+      "uri": "template.pcad"
+    },
+    "mesh": {
+      "format": "stl",
+      "uri": "preview.stl"
+    }
+  },
   "sizes": [
     {
       "size": "1/4-20",
-      "params": { "d": 6.35, "s": 11.113, "k": 3.969 },
-      "lengths": [12.7, 15.875, 19.05, 25.4, 31.75, 38.1, 50.8, 63.5]
+      "params": {
+        "d": 6.35,
+        "s": 11.113,
+        "k": 3.969
+      },
+      "lengths": [
+        12.7,
+        15.875,
+        19.05,
+        25.4,
+        31.75,
+        38.1,
+        50.8,
+        63.5
+      ]
     },
     {
       "size": "5/16-18",
-      "params": { "d": 7.938, "s": 12.7, "k": 5.159 },
-      "lengths": [12.7, 19.05, 25.4, 31.75, 38.1, 50.8, 63.5, 76.2]
+      "params": {
+        "d": 7.938,
+        "s": 12.7,
+        "k": 5.159
+      },
+      "lengths": [
+        12.7,
+        19.05,
+        25.4,
+        31.75,
+        38.1,
+        50.8,
+        63.5,
+        76.2
+      ]
     },
     {
       "size": "3/8-16",
-      "params": { "d": 9.525, "s": 14.288, "k": 5.953 },
-      "lengths": [19.05, 25.4, 31.75, 38.1, 50.8, 63.5, 76.2]
+      "params": {
+        "d": 9.525,
+        "s": 14.288,
+        "k": 5.953
+      },
+      "lengths": [
+        19.05,
+        25.4,
+        31.75,
+        38.1,
+        50.8,
+        63.5,
+        76.2
+      ]
     },
     {
       "size": "7/16-14",
-      "params": { "d": 11.113, "s": 15.875, "k": 7.144 },
-      "lengths": [19.05, 25.4, 31.75, 38.1, 50.8, 63.5, 76.2, 88.9]
+      "params": {
+        "d": 11.113,
+        "s": 15.875,
+        "k": 7.144
+      },
+      "lengths": [
+        19.05,
+        25.4,
+        31.75,
+        38.1,
+        50.8,
+        63.5,
+        76.2,
+        88.9
+      ]
     },
     {
       "size": "1/2-13",
-      "params": { "d": 12.7, "s": 19.05, "k": 7.938 },
-      "lengths": [25.4, 31.75, 38.1, 50.8, 63.5, 76.2, 88.9, 101.6]
+      "params": {
+        "d": 12.7,
+        "s": 19.05,
+        "k": 7.938
+      },
+      "lengths": [
+        25.4,
+        31.75,
+        38.1,
+        50.8,
+        63.5,
+        76.2,
+        88.9,
+        101.6
+      ]
     }
-  ]
+  ],
+  "extensions": {
+    "com.praxverse": {
+      "materialId": "steel_4140"
+    }
+  }
 }

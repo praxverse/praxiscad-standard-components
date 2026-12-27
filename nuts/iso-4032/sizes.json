@@ -1,24 +1,161 @@
 {
-  "schema": "praxiscad.standard-sizes/1",
+  "$schema": "../../schemas/ocf-sizes-v1.schema.json",
+  "schema": "ocf.sizes/1",
+  "specVersion": "1.0.0",
   "id": "iso-4032",
+  "urn": "urn:ocf:org.iso:4032",
   "standard": "ISO 4032",
+  "standards": [
+    "ISO 4032",
+    "DIN 934"
+  ],
   "name": "Metric Hex Nut",
   "category": "nuts",
   "system": "metric",
   "units": "mm",
+  "material": {
+    "standard": "AISI 4140",
+    "grade": "ISO 898-1 12.9",
+    "category": "metal",
+    "densityKgM3": 7850
+  },
   "defaultMaterial": "steel_4140",
   "bomFormat": "ISO 4032 {size}",
+  "ports": [
+    {
+      "name": "bottom_face",
+      "type": "plane",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "description": "Bottom bearing face"
+    },
+    {
+      "name": "bore_axis",
+      "type": "axis",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "description": "Bore centerline axis along +Z"
+    }
+  ],
+  "geometry": {
+    "parametric": {
+      "format": "praxiscad.part/1",
+      "uri": "template.pcad"
+    },
+    "mesh": {
+      "format": "stl",
+      "uri": "preview.stl"
+    }
+  },
   "sizes": [
-    { "size": "M2", "params": { "d": 2, "s": 4, "m": 1.6 } },
-    { "size": "M2.5", "params": { "d": 2.5, "s": 5, "m": 2 } },
-    { "size": "M3", "params": { "d": 3, "s": 5.5, "m": 2.4 } },
-    { "size": "M4", "params": { "d": 4, "s": 7, "m": 3.2 } },
-    { "size": "M5", "params": { "d": 5, "s": 8, "m": 4.7 } },
-    { "size": "M6", "params": { "d": 6, "s": 10, "m": 5.2 } },
-    { "size": "M8", "params": { "d": 8, "s": 13, "m": 6.8 } },
-    { "size": "M10", "params": { "d": 10, "s": 16, "m": 8.4 } },
-    { "size": "M12", "params": { "d": 12, "s": 18, "m": 10.8 } },
-    { "size": "M16", "params": { "d": 16, "s": 24, "m": 14.8 } },
-    { "size": "M20", "params": { "d": 20, "s": 30, "m": 18 } }
-  ]
+    {
+      "size": "M2",
+      "params": {
+        "d": 2,
+        "s": 4,
+        "m": 1.6
+      }
+    },
+    {
+      "size": "M2.5",
+      "params": {
+        "d": 2.5,
+        "s": 5,
+        "m": 2
+      }
+    },
+    {
+      "size": "M3",
+      "params": {
+        "d": 3,
+        "s": 5.5,
+        "m": 2.4
+      }
+    },
+    {
+      "size": "M4",
+      "params": {
+        "d": 4,
+        "s": 7,
+        "m": 3.2
+      }
+    },
+    {
+      "size": "M5",
+      "params": {
+        "d": 5,
+        "s": 8,
+        "m": 4.7
+      }
+    },
+    {
+      "size": "M6",
+      "params": {
+        "d": 6,
+        "s": 10,
+        "m": 5.2
+      }
+    },
+    {
+      "size": "M8",
+      "params": {
+        "d": 8,
+        "s": 13,
+        "m": 6.8
+      }
+    },
+    {
+      "size": "M10",
+      "params": {
+        "d": 10,
+        "s": 16,
+        "m": 8.4
+      }
+    },
+    {
+      "size": "M12",
+      "params": {
+        "d": 12,
+        "s": 18,
+        "m": 10.8
+      }
+    },
+    {
+      "size": "M16",
+      "params": {
+        "d": 16,
+        "s": 24,
+        "m": 14.8
+      }
+    },
+    {
+      "size": "M20",
+      "params": {
+        "d": 20,
+        "s": 30,
+        "m": 18
+      }
+    }
+  ],
+  "extensions": {
+    "com.praxverse": {
+      "materialId": "steel_4140"
+    }
+  }
 }

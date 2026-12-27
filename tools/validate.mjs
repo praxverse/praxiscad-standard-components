@@ -31,6 +31,17 @@ const ALLOWED_MATERIALS = new Set([
   "titanium_ti6al4v",
 ]);
 
+const ALLOWED_MATERIAL_CATEGORIES = new Set([
+  "metal",
+  "plastic",
+  "ceramic",
+  "composite",
+  "elastomer",
+  "other",
+]);
+
+const ALLOWED_PORT_TYPES = new Set(["plane", "axis", "point", "cylinder"]);
+
 const ALLOWED_OPERATIONS = new Set(["new", "add", "cut", "intersect"]);
 const ALLOWED_DIRECTIONS = new Set(["normal", "reverse", "symmetric"]);
 const ALLOWED_FEATURE_TYPES = new Set([
@@ -55,6 +66,10 @@ const ALLOWED_FEATURE_TYPES = new Set([
   "boundary",
 ]);
 
+const URN_RE = /^urn:ocf:[a-z0-9.-]+:[a-z0-9._-]+$/;
+const SPEC_VERSION_RE = /^1\.[0-9]+\.[0-9]+$/;
+const SEMVER_RE = /^[0-9]+\.[0-9]+\.[0-9]+$/;
+
 const errors = [];
 function fail(ctx, msg) {
   errors.push(`[${ctx}] ${msg}`);
@@ -73,8 +88,12 @@ function readJson(ctx, filePath) {
   }
 }
 
+function isPlainObject(v) {
+  return typeof v === "object" && v !== null && !Array.isArray(v);
+}
+
 function checkAllowedKeys(ctx, obj, allowed, required = []) {
-  if (typeof obj !== "object" || obj === null || Array.isArray(obj)) {
+  if (!isPlainObject(obj)) {
     fail(ctx, "Expected JSON object");
     return false;
   }
@@ -93,6 +112,197 @@ function checkAllowedKeys(ctx, obj, allowed, required = []) {
 
 function isPosNum(v) {
   return typeof v === "number" && Number.isFinite(v) && v > 0;
+}
+
+function isVec3(v) {
+  return (
+    Array.isArray(v) &&
+    v.length === 3 &&
+    v.every((n) => typeof n === "number" && Number.isFinite(n))
+  );
+}
+
+function isNonZeroVec3(v) {
+  return isVec3(v) && (v[0] !== 0 || v[1] !== 0 || v[2] !== 0);
+}
+
+function validateUriOrSchemaRef(ctx, field, val, baseDir) {
+  if (typeof val !== "string" || !val.trim()) {
+    fail(ctx, `${field} must be a non-empty string`);
+    return;
+  }
+  if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(val)) {
+    try {
+      new URL(val);
+    } catch {
+      fail(ctx, `${field} must be a valid URI`);
+    }
+  } else {
+    try {
+      new URL(val, "https://praxverse.com/");
+    } catch {
+      fail(ctx, `${field} must be a valid URI reference`);
+      return;
+    }
+    const resolved = path.resolve(baseDir, val);
+    if (!fs.existsSync(resolved)) {
+      fail(ctx, `${field} target does not exist: ${val}`);
+    }
+  }
+}
+
+function validateUrn(ctx, urn) {
+  if (typeof urn !== "string" || !URN_RE.test(urn)) {
+    fail(ctx, `Invalid URN "${urn}" (must match ${URN_RE})`);
+    return false;
+  }
+  return true;
+}
+
+function validateStandards(ctx, standards) {
+  if (!Array.isArray(standards) || standards.length === 0) {
+    fail(ctx, "standards must be a non-empty array");
+    return false;
+  }
+  for (let i = 0; i < standards.length; i++) {
+    if (typeof standards[i] !== "string" || !standards[i].trim()) {
+      fail(ctx, `standards[${i}] must be a non-empty string`);
+      return false;
+    }
+  }
+  return true;
+}
+
+function validateMaterialObject(ctx, mat) {
+  const mCtx = `${ctx}.material`;
+  if (
+    !checkAllowedKeys(
+      mCtx,
+      mat,
+      new Set(["standard", "grade", "category", "densityKgM3"]),
+      ["standard", "category", "densityKgM3"]
+    )
+  ) {
+    return;
+  }
+  if (typeof mat.standard !== "string" || !mat.standard.trim()) {
+    fail(mCtx, "standard must be a non-empty string");
+  }
+  if ("grade" in mat && (typeof mat.grade !== "string" || !mat.grade.trim())) {
+    fail(mCtx, "grade must be a non-empty string");
+  }
+  if (!ALLOWED_MATERIAL_CATEGORIES.has(mat.category)) {
+    fail(mCtx, `Invalid material category "${mat.category}"`);
+  }
+  if (!isPosNum(mat.densityKgM3)) {
+    fail(mCtx, "densityKgM3 must be a positive finite number");
+  }
+}
+
+function resolveAssetPath(uri, baseDir) {
+  const fromBase = path.resolve(baseDir, uri);
+  if (fs.existsSync(fromBase)) return fromBase;
+  const fromRoot = path.resolve(ROOT, uri);
+  if (fs.existsSync(fromRoot)) return fromRoot;
+  return null;
+}
+
+function validateGeometryObject(ctx, geom, baseDir) {
+  const gCtx = `${ctx}.geometry`;
+  if (!checkAllowedKeys(gCtx, geom, new Set(["parametric", "brep", "mesh"]), [])) {
+    return;
+  }
+  for (const rep of ["parametric", "brep", "mesh"]) {
+    if (!(rep in geom)) continue;
+    const rCtx = `${gCtx}.${rep}`;
+    const entry = geom[rep];
+    if (!checkAllowedKeys(rCtx, entry, new Set(["format", "uri"]), ["format", "uri"])) {
+      continue;
+    }
+    if (typeof entry.format !== "string" || !entry.format.trim()) {
+      fail(rCtx, "format must be a non-empty string");
+    }
+    if (typeof entry.uri !== "string" || !entry.uri.trim()) {
+      fail(rCtx, "uri must be a non-empty string");
+    } else if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(entry.uri)) {
+      if (!resolveAssetPath(entry.uri, baseDir)) {
+        fail(rCtx, `Referenced geometry file missing: ${entry.uri}`);
+      }
+    }
+  }
+}
+
+function validatePorts(ctx, ports) {
+  const pCtx = `${ctx}.ports`;
+  if (!Array.isArray(ports) || ports.length === 0) {
+    fail(ctx, "ports must be a non-empty array");
+    return;
+  }
+  const seenNames = new Set();
+  for (let i = 0; i < ports.length; i++) {
+    const port = ports[i];
+    const itemCtx = `${pCtx}[${i}]`;
+    if (
+      !checkAllowedKeys(
+        itemCtx,
+        port,
+        new Set(["name", "type", "origin", "normal", "direction", "description"]),
+        ["name", "type", "origin"]
+      )
+    ) {
+      continue;
+    }
+    if (typeof port.name !== "string" || !/^[a-z0-9_]+$/.test(port.name)) {
+      fail(itemCtx, `Invalid port name "${port.name}"`);
+    } else if (seenNames.has(port.name)) {
+      fail(itemCtx, `Duplicate port name "${port.name}"`);
+    } else {
+      seenNames.add(port.name);
+    }
+
+    if (!ALLOWED_PORT_TYPES.has(port.type)) {
+      fail(itemCtx, `Invalid port type "${port.type}"`);
+    }
+    if (!isVec3(port.origin)) {
+      fail(itemCtx, "origin must be a 3-element array of finite numbers");
+    }
+    if ("normal" in port && !isNonZeroVec3(port.normal)) {
+      fail(itemCtx, "normal must be a non-zero 3-element vector");
+    }
+    if ("direction" in port && !isNonZeroVec3(port.direction)) {
+      fail(itemCtx, "direction must be a non-zero 3-element vector");
+    }
+    if (port.type === "plane" && !("normal" in port)) {
+      fail(itemCtx, `plane port "${port.name}" must specify normal`);
+    }
+    if (port.type === "axis" && !("direction" in port)) {
+      fail(itemCtx, `axis port "${port.name}" must specify direction`);
+    }
+    if ("description" in port && typeof port.description !== "string") {
+      fail(itemCtx, "description must be a string");
+    }
+  }
+}
+
+function validateExtensions(ctx, ext) {
+  if (!isPlainObject(ext)) {
+    fail(ctx, "extensions must be a JSON object");
+    return null;
+  }
+  const praxverseExt = ext["com.praxverse"];
+  if (praxverseExt !== undefined) {
+    if (!isPlainObject(praxverseExt)) {
+      fail(`${ctx}.extensions`, 'extensions["com.praxverse"] must be an object');
+      return null;
+    }
+    if ("materialId" in praxverseExt && !ALLOWED_MATERIALS.has(praxverseExt.materialId)) {
+      fail(
+        `${ctx}.extensions`,
+        `Unknown com.praxverse.materialId "${praxverseExt.materialId}"`
+      );
+    }
+  }
+  return praxverseExt?.materialId ?? null;
 }
 
 function evalExpr(expr, scope) {
@@ -123,7 +333,9 @@ function evalExpr(expr, scope) {
     "floor",
     "ceil",
   ]);
-  const tokens = trimmed.match(/[A-Za-z_][A-Za-z0-9_]*|\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|[+\-*/^(),]/g);
+  const tokens = trimmed.match(
+    /[A-Za-z_][A-Za-z0-9_]*|\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|[+\-*/^(),]/g
+  );
   if (!tokens || tokens.join("") !== trimmed.replace(/\s+/g, "")) {
     throw new Error(`Unsupported syntax in expression: ${expr}`);
   }
@@ -171,26 +383,83 @@ function collectExprs(value, out) {
 
 function validateCatalog(catalog) {
   const ctx = "catalog.json";
-  const topAllowed = new Set([
-    "schema",
-    "version",
-    "owner",
-    "license",
-    "repository",
-    "viewerBaseUrl",
-    "components",
-  ]);
-  const topRequired = ["schema", "version", "owner", "license", "components"];
-  if (!checkAllowedKeys(ctx, catalog, topAllowed, topRequired)) return;
+  const isOcf = catalog?.schema === "ocf.catalog/1";
+  const isLegacy = catalog?.schema === "praxiscad.standard-catalog/1";
 
-  if (catalog.schema !== "praxiscad.standard-catalog/1") {
-    fail(ctx, `Invalid schema "${catalog.schema}"`);
+  if (!isOcf && !isLegacy) {
+    fail(
+      ctx,
+      `Invalid schema "${catalog?.schema}" (expected "ocf.catalog/1" or "praxiscad.standard-catalog/1")`
+    );
+    return { isOcf: false };
   }
-  if (typeof catalog.version !== "string" || !/^[0-9]+\.[0-9]+\.[0-9]+$/.test(catalog.version)) {
+
+  if (isOcf) {
+    const topAllowed = new Set([
+      "$schema",
+      "schema",
+      "specVersion",
+      "version",
+      "publisher",
+      "owner",
+      "license",
+      "specLicense",
+      "repository",
+      "viewerBaseUrl",
+      "extensions",
+      "components",
+    ]);
+    const topRequired = [
+      "schema",
+      "specVersion",
+      "version",
+      "publisher",
+      "license",
+      "components",
+    ];
+    if (!checkAllowedKeys(ctx, catalog, topAllowed, topRequired)) {
+      return { isOcf: true };
+    }
+
+    if ("$schema" in catalog) {
+      validateUriOrSchemaRef(ctx, "$schema", catalog.$schema, ROOT);
+    }
+    if (typeof catalog.specVersion !== "string" || !SPEC_VERSION_RE.test(catalog.specVersion)) {
+      fail(ctx, `Invalid OCF specVersion "${catalog.specVersion}"`);
+    }
+    if (typeof catalog.publisher !== "string" || !catalog.publisher.trim()) {
+      fail(ctx, "publisher must be a non-empty string");
+    }
+    if ("owner" in catalog && (typeof catalog.owner !== "string" || !catalog.owner.trim())) {
+      fail(ctx, "owner must be a non-empty string");
+    }
+    if ("specLicense" in catalog && typeof catalog.specLicense !== "string") {
+      fail(ctx, "specLicense must be a string");
+    }
+    if ("extensions" in catalog) {
+      validateExtensions(ctx, catalog.extensions);
+    }
+  } else {
+    const topAllowed = new Set([
+      "schema",
+      "version",
+      "owner",
+      "license",
+      "repository",
+      "viewerBaseUrl",
+      "components",
+    ]);
+    const topRequired = ["schema", "version", "owner", "license", "components"];
+    if (!checkAllowedKeys(ctx, catalog, topAllowed, topRequired)) {
+      return { isOcf: false };
+    }
+    if (typeof catalog.owner !== "string" || !catalog.owner.trim()) {
+      fail(ctx, "owner must be a non-empty string");
+    }
+  }
+
+  if (typeof catalog.version !== "string" || !SEMVER_RE.test(catalog.version)) {
     fail(ctx, `Invalid semver version "${catalog.version}"`);
-  }
-  if (typeof catalog.owner !== "string" || !catalog.owner.trim()) {
-    fail(ctx, "owner must be a non-empty string");
   }
   if (typeof catalog.license !== "string" || !catalog.license.trim()) {
     fail(ctx, "license must be a non-empty string");
@@ -207,39 +476,77 @@ function validateCatalog(catalog) {
   if (!Array.isArray(catalog.components) || catalog.components.length === 0) {
     fail(ctx, "components must be a non-empty array");
   }
+  return { isOcf };
 }
 
-function validateComponent(comp, catalog, seenIds) {
+function validateComponent(comp, catalog, isOcfCatalog, seenIds, seenUrns) {
   const ctx = comp?.id || "unknown-component";
-  const compAllowed = new Set([
-    "id",
-    "name",
-    "standard",
-    "category",
-    "system",
-    "path",
-    "template",
-    "sizes",
-    "defaultSize",
-    "defaultLength",
-    "defaultMaterial",
-    "description",
-  ]);
-  const compRequired = [
-    "id",
-    "name",
-    "standard",
-    "category",
-    "system",
-    "path",
-    "template",
-    "sizes",
-    "defaultSize",
-    "defaultMaterial",
-    "description",
-  ];
-  if (!checkAllowedKeys(`catalog:${ctx}`, comp, compAllowed, compRequired)) {
-    return { variants: 0, sizesCount: 0 };
+
+  if (isOcfCatalog) {
+    const compAllowed = new Set([
+      "id",
+      "urn",
+      "name",
+      "standard",
+      "standards",
+      "category",
+      "system",
+      "path",
+      "template",
+      "sizes",
+      "defaultSize",
+      "defaultLength",
+      "defaultMaterial",
+      "material",
+      "geometry",
+      "description",
+      "extensions",
+    ]);
+    const compRequired = [
+      "id",
+      "name",
+      "standard",
+      "category",
+      "system",
+      "path",
+      "sizes",
+      "defaultSize",
+      "description",
+    ];
+    if (!checkAllowedKeys(`catalog:${ctx}`, comp, compAllowed, compRequired)) {
+      return { variants: 0, sizesCount: 0 };
+    }
+  } else {
+    const compAllowed = new Set([
+      "id",
+      "name",
+      "standard",
+      "category",
+      "system",
+      "path",
+      "template",
+      "sizes",
+      "defaultSize",
+      "defaultLength",
+      "defaultMaterial",
+      "description",
+    ]);
+    const compRequired = [
+      "id",
+      "name",
+      "standard",
+      "category",
+      "system",
+      "path",
+      "template",
+      "sizes",
+      "defaultSize",
+      "defaultMaterial",
+      "description",
+    ];
+    if (!checkAllowedKeys(`catalog:${ctx}`, comp, compAllowed, compRequired)) {
+      return { variants: 0, sizesCount: 0 };
+    }
   }
 
   if (typeof comp.id !== "string" || !/^[a-z0-9-]+$/.test(comp.id)) {
@@ -250,13 +557,26 @@ function validateComponent(comp, catalog, seenIds) {
     seenIds.add(comp.id);
   }
 
+  if ("urn" in comp) {
+    if (validateUrn(`catalog:${ctx}`, comp.urn)) {
+      if (seenUrns.has(comp.urn)) {
+        fail(ctx, `Duplicate component urn "${comp.urn}"`);
+      } else {
+        seenUrns.add(comp.urn);
+      }
+    }
+  }
+  if ("standards" in comp) {
+    validateStandards(`catalog:${ctx}`, comp.standards);
+  }
+
   if (!ALLOWED_CATEGORIES.has(comp.category)) {
     fail(ctx, `Invalid category "${comp.category}"`);
   }
   if (!ALLOWED_SYSTEMS.has(comp.system)) {
     fail(ctx, `Invalid system "${comp.system}"`);
   }
-  if (!ALLOWED_MATERIALS.has(comp.defaultMaterial)) {
+  if ("defaultMaterial" in comp && !ALLOWED_MATERIALS.has(comp.defaultMaterial)) {
     fail(ctx, `Unknown defaultMaterial "${comp.defaultMaterial}"`);
   }
   if ("defaultLength" in comp && !isPosNum(comp.defaultLength)) {
@@ -266,6 +586,23 @@ function validateComponent(comp, catalog, seenIds) {
   const dirPath = path.join(ROOT, comp.path);
   if (!fs.existsSync(dirPath) || !fs.statSync(dirPath).isDirectory()) {
     fail(ctx, `Component directory missing: ${comp.path}`);
+  }
+
+  if ("material" in comp) {
+    validateMaterialObject(`catalog:${ctx}`, comp.material);
+  }
+  if ("geometry" in comp) {
+    validateGeometryObject(`catalog:${ctx}`, comp.geometry, dirPath);
+  }
+  let compExtMatId = null;
+  if ("extensions" in comp) {
+    compExtMatId = validateExtensions(`catalog:${ctx}`, comp.extensions);
+    if (compExtMatId && "defaultMaterial" in comp && compExtMatId !== comp.defaultMaterial) {
+      fail(
+        ctx,
+        `extensions["com.praxverse"].materialId "${compExtMatId}" != defaultMaterial "${comp.defaultMaterial}"`
+      );
+    }
   }
 
   const readmePath = path.join(dirPath, "README.md");
@@ -279,51 +616,174 @@ function validateComponent(comp, catalog, seenIds) {
     }
   }
 
-  const templatePath = fs.existsSync(path.join(ROOT, comp.template))
-    ? path.join(ROOT, comp.template)
-    : path.join(dirPath, comp.template);
-  const sizesPath = fs.existsSync(path.join(ROOT, comp.sizes))
-    ? path.join(ROOT, comp.sizes)
-    : path.join(dirPath, comp.sizes);
-
+  const sizesPath = resolveAssetPath(comp.sizes, dirPath) ?? path.join(ROOT, comp.sizes);
   const sizesDoc = readJson(ctx, sizesPath);
-  const templateDoc = readJson(ctx, templatePath);
-  if (!sizesDoc || !templateDoc) {
+  if (!sizesDoc) {
     return { variants: 0, sizesCount: 0 };
   }
 
-  // Validate sizes.json against schemas/sizes.schema.json
-  const sizesAllowed = new Set([
-    "schema",
-    "id",
-    "standard",
-    "name",
-    "category",
-    "system",
-    "units",
-    "defaultMaterial",
-    "bomFormat",
-    "lengthParam",
-    "customLengthRange",
-    "sizes",
-  ]);
-  const sizesRequired = [
-    "schema",
-    "id",
-    "standard",
-    "name",
-    "category",
-    "system",
-    "units",
-    "defaultMaterial",
-    "bomFormat",
-    "sizes",
-  ];
-  checkAllowedKeys(`${ctx}/sizes.json`, sizesDoc, sizesAllowed, sizesRequired);
+  const sizesDir = path.dirname(sizesPath);
+  const isOcfSizes = sizesDoc.schema === "ocf.sizes/1";
+  const isLegacySizes = sizesDoc.schema === "praxiscad.standard-sizes/1";
 
-  if (sizesDoc.schema !== "praxiscad.standard-sizes/1") {
-    fail(`${ctx}/sizes.json`, `Invalid schema "${sizesDoc.schema}"`);
+  if (!isOcfSizes && !isLegacySizes) {
+    fail(
+      `${ctx}/sizes.json`,
+      `Invalid schema "${sizesDoc.schema}" (expected "ocf.sizes/1" or "praxiscad.standard-sizes/1")`
+    );
+    return { variants: 0, sizesCount: 0 };
   }
+  if (isOcfCatalog && !isOcfSizes) {
+    fail(
+      `${ctx}/sizes.json`,
+      `OCF v1.0 catalog requires sizes.json schema "ocf.sizes/1" (got "${sizesDoc.schema}")`
+    );
+  }
+
+  let sizesExtMatId = null;
+  if (isOcfSizes) {
+    const sizesAllowed = new Set([
+      "$schema",
+      "schema",
+      "specVersion",
+      "id",
+      "urn",
+      "standard",
+      "standards",
+      "name",
+      "category",
+      "system",
+      "units",
+      "material",
+      "defaultMaterial",
+      "bomFormat",
+      "lengthParam",
+      "customLengthRange",
+      "ports",
+      "geometry",
+      "sizes",
+      "extensions",
+    ]);
+    const sizesRequired = [
+      "schema",
+      "specVersion",
+      "id",
+      "standard",
+      "name",
+      "category",
+      "system",
+      "units",
+      "material",
+      "bomFormat",
+      "ports",
+      "sizes",
+    ];
+    checkAllowedKeys(`${ctx}/sizes.json`, sizesDoc, sizesAllowed, sizesRequired);
+
+    if ("$schema" in sizesDoc) {
+      validateUriOrSchemaRef(`${ctx}/sizes.json`, "$schema", sizesDoc.$schema, sizesDir);
+    }
+    if (
+      typeof sizesDoc.specVersion !== "string" ||
+      !SPEC_VERSION_RE.test(sizesDoc.specVersion)
+    ) {
+      fail(`${ctx}/sizes.json`, `Invalid OCF specVersion "${sizesDoc.specVersion}"`);
+    }
+    if ("urn" in sizesDoc) {
+      validateUrn(`${ctx}/sizes.json`, sizesDoc.urn);
+      if ("urn" in comp && sizesDoc.urn !== comp.urn) {
+        fail(`${ctx}/sizes.json`, `urn "${sizesDoc.urn}" != catalog urn "${comp.urn}"`);
+      }
+    }
+    if ("standards" in sizesDoc) {
+      validateStandards(`${ctx}/sizes.json`, sizesDoc.standards);
+      if (
+        "standards" in comp &&
+        JSON.stringify(sizesDoc.standards) !== JSON.stringify(comp.standards)
+      ) {
+        fail(`${ctx}/sizes.json`, "standards array does not match catalog entry");
+      }
+    }
+    if ("material" in sizesDoc) {
+      validateMaterialObject(`${ctx}/sizes.json`, sizesDoc.material);
+      if (
+        "material" in comp &&
+        JSON.stringify(sizesDoc.material) !== JSON.stringify(comp.material)
+      ) {
+        fail(`${ctx}/sizes.json`, "material object does not match catalog entry");
+      }
+    }
+    if ("defaultMaterial" in sizesDoc) {
+      if (!ALLOWED_MATERIALS.has(sizesDoc.defaultMaterial)) {
+        fail(`${ctx}/sizes.json`, `Unknown defaultMaterial "${sizesDoc.defaultMaterial}"`);
+      }
+      if ("defaultMaterial" in comp && sizesDoc.defaultMaterial !== comp.defaultMaterial) {
+        fail(
+          `${ctx}/sizes.json`,
+          `defaultMaterial "${sizesDoc.defaultMaterial}" != catalog "${comp.defaultMaterial}"`
+        );
+      }
+    }
+    if ("ports" in sizesDoc) {
+      validatePorts(`${ctx}/sizes.json`, sizesDoc.ports);
+    }
+    if ("geometry" in sizesDoc) {
+      validateGeometryObject(`${ctx}/sizes.json`, sizesDoc.geometry, sizesDir);
+    }
+    if ("extensions" in sizesDoc) {
+      sizesExtMatId = validateExtensions(`${ctx}/sizes.json`, sizesDoc.extensions);
+      if (
+        sizesExtMatId &&
+        "defaultMaterial" in sizesDoc &&
+        sizesExtMatId !== sizesDoc.defaultMaterial
+      ) {
+        fail(
+          `${ctx}/sizes.json`,
+          `extensions["com.praxverse"].materialId "${sizesExtMatId}" != defaultMaterial "${sizesDoc.defaultMaterial}"`
+        );
+      }
+    }
+  } else {
+    // Legacy praxiscad.standard-sizes/1
+    const sizesAllowed = new Set([
+      "schema",
+      "id",
+      "standard",
+      "name",
+      "category",
+      "system",
+      "units",
+      "defaultMaterial",
+      "bomFormat",
+      "lengthParam",
+      "customLengthRange",
+      "sizes",
+    ]);
+    const sizesRequired = [
+      "schema",
+      "id",
+      "standard",
+      "name",
+      "category",
+      "system",
+      "units",
+      "defaultMaterial",
+      "bomFormat",
+      "sizes",
+    ];
+    checkAllowedKeys(`${ctx}/sizes.json`, sizesDoc, sizesAllowed, sizesRequired);
+
+    if (
+      "defaultMaterial" in comp &&
+      sizesDoc.defaultMaterial !== comp.defaultMaterial
+    ) {
+      fail(
+        `${ctx}/sizes.json`,
+        `defaultMaterial "${sizesDoc.defaultMaterial}" != catalog "${comp.defaultMaterial}"`
+      );
+    }
+  }
+
   if (sizesDoc.id !== comp.id) {
     fail(`${ctx}/sizes.json`, `id "${sizesDoc.id}" != catalog id "${comp.id}"`);
   }
@@ -339,13 +799,15 @@ function validateComponent(comp, catalog, seenIds) {
   if (sizesDoc.units !== "mm") {
     fail(`${ctx}/sizes.json`, `units must be "mm"`);
   }
-  if (sizesDoc.defaultMaterial !== comp.defaultMaterial) {
-    fail(`${ctx}/sizes.json`, `defaultMaterial "${sizesDoc.defaultMaterial}" != catalog "${comp.defaultMaterial}"`);
-  }
 
   if ("customLengthRange" in sizesDoc) {
     const r = sizesDoc.customLengthRange;
-    checkAllowedKeys(`${ctx}/sizes.json#customLengthRange`, r, new Set(["min", "max"]), ["min", "max"]);
+    checkAllowedKeys(
+      `${ctx}/sizes.json#customLengthRange`,
+      r,
+      new Set(["min", "max"]),
+      ["min", "max"]
+    );
     if (!isPosNum(r.min) || !isPosNum(r.max) || r.min >= r.max) {
       fail(`${ctx}/sizes.json`, "customLengthRange must have 0 < min < max");
     }
@@ -400,7 +862,10 @@ function validateComponent(comp, catalog, seenIds) {
             sizesDoc.customLengthRange &&
             (l < sizesDoc.customLengthRange.min || l > sizesDoc.customLengthRange.max)
           ) {
-            fail(eCtx, `length ${l} outside customLengthRange [${sizesDoc.customLengthRange.min}, ${sizesDoc.customLengthRange.max}]`);
+            fail(
+              eCtx,
+              `length ${l} outside customLengthRange [${sizesDoc.customLengthRange.min}, ${sizesDoc.customLengthRange.max}]`
+            );
           }
         }
         variantCount += entry.lengths.length;
@@ -419,10 +884,29 @@ function validateComponent(comp, catalog, seenIds) {
     fail(ctx, `defaultSize "${comp.defaultSize}" not found in sizes.json`);
   } else if ("defaultLength" in comp) {
     if (!defaultEntry.lengths || !defaultEntry.lengths.includes(comp.defaultLength)) {
-      fail(ctx, `defaultLength ${comp.defaultLength} not found in lengths of defaultSize "${comp.defaultSize}"`);
+      fail(
+        ctx,
+        `defaultLength ${comp.defaultLength} not found in lengths of defaultSize "${comp.defaultSize}"`
+      );
     }
   } else if (defaultEntry.lengths) {
     fail(ctx, `defaultSize "${comp.defaultSize}" has lengths, so catalog entry must specify defaultLength`);
+  }
+
+  // Locate parametric template (legacy `comp.template` or OCF `geometry.parametric`)
+  const parametricSpec = comp.geometry?.parametric ?? sizesDoc.geometry?.parametric;
+  const templateUri = comp.template ?? parametricSpec?.uri;
+  const isPraxisTemplate =
+    Boolean(comp.template) || parametricSpec?.format === "praxiscad.part/1";
+
+  if (!templateUri || !isPraxisTemplate) {
+    return { variants: variantCount, sizesCount: sizesDoc.sizes.length };
+  }
+
+  const templatePath = resolveAssetPath(templateUri, dirPath) ?? path.join(ROOT, templateUri);
+  const templateDoc = readJson(ctx, templatePath);
+  if (!templateDoc) {
+    return { variants: variantCount, sizesCount: sizesDoc.sizes.length };
   }
 
   // Validate template.pcad (praxiscad.part/1)
@@ -456,8 +940,13 @@ function validateComponent(comp, catalog, seenIds) {
   if (!ALLOWED_MATERIALS.has(templateDoc.material)) {
     fail(`${ctx}/template.pcad`, `material "${templateDoc.material}" must be a valid library ID`);
   }
-  if (templateDoc.material !== comp.defaultMaterial) {
-    fail(`${ctx}/template.pcad`, `material "${templateDoc.material}" != defaultMaterial "${comp.defaultMaterial}"`);
+  const expectedMatId =
+    comp.defaultMaterial ?? compExtMatId ?? sizesDoc.defaultMaterial ?? sizesExtMatId;
+  if (expectedMatId && templateDoc.material !== expectedMatId) {
+    fail(
+      `${ctx}/template.pcad`,
+      `material "${templateDoc.material}" != expected material ID "${expectedMatId}"`
+    );
   }
 
   if (!Array.isArray(templateDoc.parameters)) {
@@ -501,13 +990,19 @@ function validateComponent(comp, catalog, seenIds) {
     for (const [k, v] of Object.entries(defaultEntry.params)) {
       const p = paramMap.get(k);
       if (p && p.value !== v) {
-        fail(ctx, `template.pcad parameter "${k}" default (${p.value}) != defaultSize "${comp.defaultSize}" value (${v})`);
+        fail(
+          ctx,
+          `template.pcad parameter "${k}" default (${p.value}) != defaultSize "${comp.defaultSize}" value (${v})`
+        );
       }
     }
     if ("defaultLength" in comp && sizesDoc.lengthParam) {
       const lp = paramMap.get(sizesDoc.lengthParam);
       if (lp && lp.value !== comp.defaultLength) {
-        fail(ctx, `template.pcad lengthParam "${sizesDoc.lengthParam}" default (${lp.value}) != defaultLength (${comp.defaultLength})`);
+        fail(
+          ctx,
+          `template.pcad lengthParam "${sizesDoc.lengthParam}" default (${lp.value}) != defaultLength (${comp.defaultLength})`
+        );
       }
     }
   }
@@ -658,16 +1153,17 @@ function main() {
   const catalogPath = path.join(ROOT, "catalog.json");
   const catalog = readJson("catalog.json", catalogPath);
   if (!catalog) {
-    printReport([]);
+    printReport([], "unknown");
     process.exit(1);
   }
 
-  validateCatalog(catalog);
+  const { isOcf } = validateCatalog(catalog);
 
   const seenIds = new Set();
+  const seenUrns = new Set();
   const rows = [];
   for (const comp of catalog.components || []) {
-    const stats = validateComponent(comp, catalog, seenIds);
+    const stats = validateComponent(comp, catalog, isOcf, seenIds, seenUrns);
     rows.push({
       id: comp.id,
       standard: comp.standard,
@@ -677,17 +1173,17 @@ function main() {
     });
   }
 
-  printReport(rows);
+  printReport(rows, catalog.schema);
   if (errors.length > 0) {
     process.exit(1);
   }
 }
 
-function printReport(rows) {
+function printReport(rows, schema) {
   const totalVariants = rows.reduce((s, r) => s + r.variants, 0);
   const totalSizes = rows.reduce((s, r) => s + r.sizes, 0);
 
-  console.log("PraxisCAD Standard Components Validation");
+  console.log(`PraxisCAD Standard Components Validation (${schema})`);
   console.log("=========================================");
   for (const r of rows) {
     console.log(
@@ -703,7 +1199,9 @@ function printReport(rows) {
       console.error(`  - ${err}`);
     }
   } else {
-    console.log("\nPASS: All catalog, schema, parameter, expression, and template checks succeeded.");
+    console.log(
+      "\nPASS: All catalog, OCF v1.0 schema, port, geometry, parameter, expression, and template checks succeeded."
+    );
   }
 }
 

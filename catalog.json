@@ -1,15 +1,25 @@
 {
-  "schema": "praxiscad.standard-catalog/1",
-  "version": "0.1.0",
+  "$schema": "./schemas/ocf-catalog-v1.schema.json",
+  "schema": "ocf.catalog/1",
+  "specVersion": "1.0.0",
+  "version": "1.0.0",
+  "publisher": "Praxverse",
   "owner": "Praxverse",
   "license": "PraxisCAD Standard Components License",
+  "specLicense": "Apache-2.0",
   "repository": "https://github.com/praxverse/praxiscad-standard-components",
   "viewerBaseUrl": "https://view.praxverse.com/components",
   "components": [
     {
       "id": "iso-4762",
+      "urn": "urn:ocf:org.iso:4762",
       "name": "Metric Socket Head Cap Screw",
       "standard": "ISO 4762",
+      "standards": [
+        "ISO 4762",
+        "DIN 912",
+        "JIS B 1176"
+      ],
       "category": "fasteners",
       "system": "metric",
       "path": "fasteners/iso-4762",
@@ -18,12 +28,38 @@
       "defaultSize": "M6",
       "defaultLength": 20,
       "defaultMaterial": "steel_4140",
-      "description": "Metric hexagon socket head cap screw (M2 to M20) with cylindrical knurled-style head and internal hex drive."
+      "material": {
+        "standard": "AISI 4140",
+        "grade": "ISO 898-1 12.9",
+        "category": "metal",
+        "densityKgM3": 7850
+      },
+      "geometry": {
+        "parametric": {
+          "format": "praxiscad.part/1",
+          "uri": "template.pcad"
+        },
+        "mesh": {
+          "format": "stl",
+          "uri": "preview.stl"
+        }
+      },
+      "description": "Metric hexagon socket head cap screw (M2 to M20) with cylindrical knurled-style head and internal hex drive.",
+      "extensions": {
+        "com.praxverse": {
+          "materialId": "steel_4140"
+        }
+      }
     },
     {
       "id": "iso-10642",
+      "urn": "urn:ocf:org.iso:10642",
       "name": "Metric Countersunk Socket Head Screw",
       "standard": "ISO 10642",
+      "standards": [
+        "ISO 10642",
+        "DIN 7991"
+      ],
       "category": "fasteners",
       "system": "metric",
       "path": "fasteners/iso-10642",
@@ -32,12 +68,37 @@
       "defaultSize": "M6",
       "defaultLength": 20,
       "defaultMaterial": "steel_4140",
-      "description": "Metric 90-degree countersunk flat-head hexagon socket screw (M3 to M16), flush top face at Z=0."
+      "material": {
+        "standard": "AISI 4140",
+        "grade": "ISO 898-1 12.9",
+        "category": "metal",
+        "densityKgM3": 7850
+      },
+      "geometry": {
+        "parametric": {
+          "format": "praxiscad.part/1",
+          "uri": "template.pcad"
+        },
+        "mesh": {
+          "format": "stl",
+          "uri": "preview.stl"
+        }
+      },
+      "description": "Metric 90-degree countersunk flat-head hexagon socket screw (M3 to M16), flush top face at Z=0.",
+      "extensions": {
+        "com.praxverse": {
+          "materialId": "steel_4140"
+        }
+      }
     },
     {
       "id": "iso-7380",
+      "urn": "urn:ocf:org.iso:7380",
       "name": "Metric Button Head Socket Screw",
       "standard": "ISO 7380",
+      "standards": [
+        "ISO 7380-1"
+      ],
       "category": "fasteners",
       "system": "metric",
       "path": "fasteners/iso-7380",
@@ -46,12 +107,38 @@
       "defaultSize": "M5",
       "defaultLength": 16,
       "defaultMaterial": "steel_4140",
-      "description": "Metric domed button head hexagon socket screw (M3 to M12) for low-profile assemblies."
+      "material": {
+        "standard": "AISI 4140",
+        "grade": "ISO 898-1 12.9",
+        "category": "metal",
+        "densityKgM3": 7850
+      },
+      "geometry": {
+        "parametric": {
+          "format": "praxiscad.part/1",
+          "uri": "template.pcad"
+        },
+        "mesh": {
+          "format": "stl",
+          "uri": "preview.stl"
+        }
+      },
+      "description": "Metric domed button head hexagon socket screw (M3 to M12) for low-profile assemblies.",
+      "extensions": {
+        "com.praxverse": {
+          "materialId": "steel_4140"
+        }
+      }
     },
     {
       "id": "iso-4017",
+      "urn": "urn:ocf:org.iso:4017",
       "name": "Metric Hex Head Bolt",
       "standard": "ISO 4017",
+      "standards": [
+        "ISO 4017",
+        "DIN 933"
+      ],
       "category": "fasteners",
       "system": "metric",
       "path": "fasteners/iso-4017",
@@ -60,12 +147,37 @@
       "defaultSize": "M6",
       "defaultLength": 20,
       "defaultMaterial": "steel_4140",
-      "description": "Metric hexagon head screw / full-thread bolt (M3 to M20) with external hex wrenching flats."
+      "material": {
+        "standard": "AISI 4140",
+        "grade": "ISO 898-1 12.9",
+        "category": "metal",
+        "densityKgM3": 7850
+      },
+      "geometry": {
+        "parametric": {
+          "format": "praxiscad.part/1",
+          "uri": "template.pcad"
+        },
+        "mesh": {
+          "format": "stl",
+          "uri": "preview.stl"
+        }
+      },
+      "description": "Metric hexagon head screw / full-thread bolt (M3 to M20) with external hex wrenching flats.",
+      "extensions": {
+        "com.praxverse": {
+          "materialId": "steel_4140"
+        }
+      }
     },
     {
       "id": "asme-b18-3",
+      "urn": "urn:ocf:org.asme:b18.3",
       "name": "Inch Socket Head Cap Screw",
       "standard": "ASME B18.3",
+      "standards": [
+        "ASME B18.3"
+      ],
       "category": "fasteners",
       "system": "imperial",
       "path": "fasteners/asme-b18-3",
@@ -74,12 +186,37 @@
       "defaultSize": "1/4-20",
       "defaultLength": 19.05,
       "defaultMaterial": "steel_4140",
-      "description": "Unified inch hexagon socket head cap screw (#4-40 to 1/2-13) with nominal dimensions stored in mm."
+      "material": {
+        "standard": "AISI 4140",
+        "grade": "ISO 898-1 12.9",
+        "category": "metal",
+        "densityKgM3": 7850
+      },
+      "geometry": {
+        "parametric": {
+          "format": "praxiscad.part/1",
+          "uri": "template.pcad"
+        },
+        "mesh": {
+          "format": "stl",
+          "uri": "preview.stl"
+        }
+      },
+      "description": "Unified inch hexagon socket head cap screw (#4-40 to 1/2-13) with nominal dimensions stored in mm.",
+      "extensions": {
+        "com.praxverse": {
+          "materialId": "steel_4140"
+        }
+      }
     },
     {
       "id": "asme-b18-2-1",
+      "urn": "urn:ocf:org.asme:b18.2.1",
       "name": "Inch Hex Head Cap Screw",
       "standard": "ASME B18.2.1",
+      "standards": [
+        "ASME B18.2.1"
+      ],
       "category": "fasteners",
       "system": "imperial",
       "path": "fasteners/asme-b18-2-1",
@@ -88,12 +225,38 @@
       "defaultSize": "1/4-20",
       "defaultLength": 25.4,
       "defaultMaterial": "steel_4140",
-      "description": "Unified inch hexagon head cap screw (1/4-20 to 1/2-13) with nominal dimensions stored in mm."
+      "material": {
+        "standard": "AISI 4140",
+        "grade": "ISO 898-1 12.9",
+        "category": "metal",
+        "densityKgM3": 7850
+      },
+      "geometry": {
+        "parametric": {
+          "format": "praxiscad.part/1",
+          "uri": "template.pcad"
+        },
+        "mesh": {
+          "format": "stl",
+          "uri": "preview.stl"
+        }
+      },
+      "description": "Unified inch hexagon head cap screw (1/4-20 to 1/2-13) with nominal dimensions stored in mm.",
+      "extensions": {
+        "com.praxverse": {
+          "materialId": "steel_4140"
+        }
+      }
     },
     {
       "id": "iso-4032",
+      "urn": "urn:ocf:org.iso:4032",
       "name": "Metric Hex Nut",
       "standard": "ISO 4032",
+      "standards": [
+        "ISO 4032",
+        "DIN 934"
+      ],
       "category": "nuts",
       "system": "metric",
       "path": "nuts/iso-4032",
@@ -101,12 +264,38 @@
       "sizes": "nuts/iso-4032/sizes.json",
       "defaultSize": "M6",
       "defaultMaterial": "steel_4140",
-      "description": "Metric hexagon regular nut (M2 to M20), style 1."
+      "material": {
+        "standard": "AISI 4140",
+        "grade": "ISO 898-1 12.9",
+        "category": "metal",
+        "densityKgM3": 7850
+      },
+      "geometry": {
+        "parametric": {
+          "format": "praxiscad.part/1",
+          "uri": "template.pcad"
+        },
+        "mesh": {
+          "format": "stl",
+          "uri": "preview.stl"
+        }
+      },
+      "description": "Metric hexagon regular nut (M2 to M20), style 1.",
+      "extensions": {
+        "com.praxverse": {
+          "materialId": "steel_4140"
+        }
+      }
     },
     {
       "id": "iso-10511",
+      "urn": "urn:ocf:org.iso:10511",
       "name": "Metric Nyloc Prevailing Torque Hex Nut",
       "standard": "ISO 10511",
+      "standards": [
+        "ISO 10511",
+        "DIN 985"
+      ],
       "category": "nuts",
       "system": "metric",
       "path": "nuts/iso-10511",
@@ -114,12 +303,38 @@
       "sizes": "nuts/iso-10511/sizes.json",
       "defaultSize": "M6",
       "defaultMaterial": "stainless_304",
-      "description": "Metric prevailing-torque hexagon nut with non-metallic insert collar (M3 to M16)."
+      "material": {
+        "standard": "AISI 304",
+        "grade": "ISO 3506 A2-70",
+        "category": "metal",
+        "densityKgM3": 8000
+      },
+      "geometry": {
+        "parametric": {
+          "format": "praxiscad.part/1",
+          "uri": "template.pcad"
+        },
+        "mesh": {
+          "format": "stl",
+          "uri": "preview.stl"
+        }
+      },
+      "description": "Metric prevailing-torque hexagon nut with non-metallic insert collar (M3 to M16).",
+      "extensions": {
+        "com.praxverse": {
+          "materialId": "stainless_304"
+        }
+      }
     },
     {
       "id": "iso-7089",
+      "urn": "urn:ocf:org.iso:7089",
       "name": "Metric Plain Flat Washer",
       "standard": "ISO 7089",
+      "standards": [
+        "ISO 7089",
+        "DIN 125-A"
+      ],
       "category": "washers",
       "system": "metric",
       "path": "washers/iso-7089",
@@ -127,12 +342,37 @@
       "sizes": "washers/iso-7089/sizes.json",
       "defaultSize": "M6",
       "defaultMaterial": "stainless_304",
-      "description": "Metric plain flat washer, normal series, product grade A (M2 to M20)."
+      "material": {
+        "standard": "AISI 304",
+        "grade": "ISO 3506 A2-70",
+        "category": "metal",
+        "densityKgM3": 8000
+      },
+      "geometry": {
+        "parametric": {
+          "format": "praxiscad.part/1",
+          "uri": "template.pcad"
+        },
+        "mesh": {
+          "format": "stl",
+          "uri": "preview.stl"
+        }
+      },
+      "description": "Metric plain flat washer, normal series, product grade A (M2 to M20).",
+      "extensions": {
+        "com.praxverse": {
+          "materialId": "stainless_304"
+        }
+      }
     },
     {
       "id": "din-127",
+      "urn": "urn:ocf:org.din:127",
       "name": "Metric Spring Lock Washer",
       "standard": "DIN 127",
+      "standards": [
+        "DIN 127-B"
+      ],
       "category": "washers",
       "system": "metric",
       "path": "washers/din-127",
@@ -140,12 +380,38 @@
       "sizes": "washers/din-127/sizes.json",
       "defaultSize": "M6",
       "defaultMaterial": "steel_4140",
-      "description": "Metric split spring lock washer (M3 to M16)."
+      "material": {
+        "standard": "AISI 4140",
+        "grade": "ISO 898-1 12.9",
+        "category": "metal",
+        "densityKgM3": 7850
+      },
+      "geometry": {
+        "parametric": {
+          "format": "praxiscad.part/1",
+          "uri": "template.pcad"
+        },
+        "mesh": {
+          "format": "stl",
+          "uri": "preview.stl"
+        }
+      },
+      "description": "Metric split spring lock washer (M3 to M16).",
+      "extensions": {
+        "com.praxverse": {
+          "materialId": "steel_4140"
+        }
+      }
     },
     {
       "id": "iso-8734",
+      "urn": "urn:ocf:org.iso:8734",
       "name": "Metric Parallel Dowel Pin",
       "standard": "ISO 8734",
+      "standards": [
+        "ISO 8734",
+        "DIN 6325"
+      ],
       "category": "pins",
       "system": "metric",
       "path": "pins/iso-8734",
@@ -154,12 +420,38 @@
       "defaultSize": "6",
       "defaultLength": 20,
       "defaultMaterial": "steel_4140",
-      "description": "Metric hardened parallel dowel pin (2 mm to 16 mm) with 45-degree end chamfers."
+      "material": {
+        "standard": "AISI 4140",
+        "grade": "ISO 898-1 12.9",
+        "category": "metal",
+        "densityKgM3": 7850
+      },
+      "geometry": {
+        "parametric": {
+          "format": "praxiscad.part/1",
+          "uri": "template.pcad"
+        },
+        "mesh": {
+          "format": "stl",
+          "uri": "preview.stl"
+        }
+      },
+      "description": "Metric hardened parallel dowel pin (2 mm to 16 mm) with 45-degree end chamfers.",
+      "extensions": {
+        "com.praxverse": {
+          "materialId": "steel_4140"
+        }
+      }
     },
     {
       "id": "iso-15-6000",
+      "urn": "urn:ocf:org.iso:15-6000",
       "name": "Deep-Groove Ball Bearing",
       "standard": "ISO 15",
+      "standards": [
+        "ISO 15",
+        "DIN 625-1"
+      ],
       "category": "bearings",
       "system": "metric",
       "path": "bearings/iso-15-6000",
@@ -167,12 +459,37 @@
       "sizes": "bearings/iso-15-6000/sizes.json",
       "defaultSize": "608",
       "defaultMaterial": "steel_4140",
-      "description": "Metric single-row deep-groove ball bearings (608, 6000-6005, 6200-6210)."
+      "material": {
+        "standard": "AISI 4140",
+        "grade": "ISO 898-1 12.9",
+        "category": "metal",
+        "densityKgM3": 7850
+      },
+      "geometry": {
+        "parametric": {
+          "format": "praxiscad.part/1",
+          "uri": "template.pcad"
+        },
+        "mesh": {
+          "format": "stl",
+          "uri": "preview.stl"
+        }
+      },
+      "description": "Metric single-row deep-groove ball bearings (608, 6000-6005, 6200-6210).",
+      "extensions": {
+        "com.praxverse": {
+          "materialId": "steel_4140"
+        }
+      }
     },
     {
       "id": "tslot-2020",
+      "urn": "urn:ocf:com.praxverse:tslot-2020",
       "name": "20x20 mm T-Slot Aluminum Extrusion",
       "standard": "2020 T-Slot",
+      "standards": [
+        "2020 T-Slot"
+      ],
       "category": "extrusions",
       "system": "metric",
       "path": "extrusions/tslot-2020",
@@ -181,12 +498,36 @@
       "defaultSize": "2020",
       "defaultLength": 500,
       "defaultMaterial": "aluminium_6061",
-      "description": "20x20 mm structural T-slot aluminum profile with 6 mm slots and 5 mm center bore."
+      "material": {
+        "standard": "EN AW-6061-T6",
+        "category": "metal",
+        "densityKgM3": 2700
+      },
+      "geometry": {
+        "parametric": {
+          "format": "praxiscad.part/1",
+          "uri": "template.pcad"
+        },
+        "mesh": {
+          "format": "stl",
+          "uri": "preview.stl"
+        }
+      },
+      "description": "20x20 mm structural T-slot aluminum profile with 6 mm slots and 5 mm center bore.",
+      "extensions": {
+        "com.praxverse": {
+          "materialId": "aluminium_6061"
+        }
+      }
     },
     {
       "id": "tslot-4040",
+      "urn": "urn:ocf:com.praxverse:tslot-4040",
       "name": "40x40 mm T-Slot Aluminum Extrusion",
       "standard": "4040 T-Slot",
+      "standards": [
+        "4040 T-Slot"
+      ],
       "category": "extrusions",
       "system": "metric",
       "path": "extrusions/tslot-4040",
@@ -195,7 +536,27 @@
       "defaultSize": "4040",
       "defaultLength": 500,
       "defaultMaterial": "aluminium_6061",
-      "description": "40x40 mm structural T-slot aluminum profile with 8 mm slots and 10 mm center bore."
+      "material": {
+        "standard": "EN AW-6061-T6",
+        "category": "metal",
+        "densityKgM3": 2700
+      },
+      "geometry": {
+        "parametric": {
+          "format": "praxiscad.part/1",
+          "uri": "template.pcad"
+        },
+        "mesh": {
+          "format": "stl",
+          "uri": "preview.stl"
+        }
+      },
+      "description": "40x40 mm structural T-slot aluminum profile with 8 mm slots and 10 mm center bore.",
+      "extensions": {
+        "com.praxverse": {
+          "materialId": "aluminium_6061"
+        }
+      }
     }
   ]
 }
